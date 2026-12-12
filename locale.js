@@ -9,6 +9,8 @@ Object.assign(dictionaries.en,{"装饰贴纸 · 礼物可堆叠":"Stickers · St
 Object.assign(dictionaries.ja,{"装饰贴纸 · 礼物可堆叠":"デコシール · プレゼントは積めるよ","礼物盒已放下，可以继续堆叠。":"プレゼントを置いたよ。ほかのピースと積めるよ。","礼物盒已收回。":"プレゼントを戻したよ。","礼物盒最多放置24个，拖回上方可以收回。":"プレゼントは24個まで。上のシートに戻すと片付けられるよ。"});
 Object.assign(dictionaries.en,{"雪人脑袋没有放稳，再试一次吧。":"The snowman's head is not seated. Try again.","这一块放歪了，再试一次吧。":"That piece is out of place. Try again.","雪人底座请放在圣诞树右边，再试一次。":"Try placing the snowman base to the right of the tree."});
 Object.assign(dictionaries.ja,{"雪人脑袋没有放稳，再试一次吧。":"雪だるまの頭がうまく乗っていないよ。もう一度置いてみよう。","这一块放歪了，再试一次吧。":"ピースの位置がずれたよ。もう一度置いてみよう。","雪人底座请放在圣诞树右边，再试一次。":"ツリーの右側に台座を置いてみよう。"});
+Object.assign(dictionaries.en,{"观看作品":"View tower","返回结算":"Back to results","最后一次放稳的作品":"Last stable tower","已恢复倒塌前的果冻塔，最后未放稳的一块不计入。":"Viewing the last stable tower. The unsuccessful piece is excluded.","本局还没有成功放稳的果冻。":"No pieces were successfully placed this run."});
+Object.assign(dictionaries.ja,{"观看作品":"作品を見る","返回结算":"結果に戻る","最后一次放稳的作品":"最後に安定した作品","已恢复倒塌前的果冻塔，最后未放稳的一块不计入。":"崩れる前の作品です。最後に置けなかったピースは含まれません。","本局还没有成功放稳的果冻。":"今回はまだピースを設置できませんでした。"});
 const supported=['en','zh-CN','ja'];
 let language='en';
 try{const saved=localStorage.getItem('neon-arcade-language');if(supported.includes(saved))language=saved;}catch(_){}
