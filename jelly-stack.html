@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f9edf4"><title>果冻叠叠乐 · Jelly Atelier</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#f9edf4"><title>果冻叠叠乐 · Jelly Atelier</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5);font:14px system-ui,-apple-system,sans-serif;color:#886b83;min-height:100dvh;user-select:none;-webkit-user-select:none}main{max-width:550px;margin:auto;padding: max(10px,env(safe-area-inset-top)) 8px max(12px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:4px 10px 10px}h1{font-size:21px;margin:0;letter-spacing:2px}small{font-size:10px;letter-spacing:1px;color:#b29ab0}a{color:#997793;text-decoration:none;font-size:12px}canvas{display:block;width:min(100%,calc((100dvh - 143px)*.7));min-width:min(100%,300px);height:auto;margin:auto;touch-action:none;border-radius:18px}.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:9px 0}button{background:#fffafd;border:1px solid #e5d1e4;color:#8d6e8b;border-radius:12px;padding:10px;font-weight:600;cursor:pointer;touch-action:manipulation}button:active{background:#efd9ed}button:disabled{opacity:.4}#status{text-align:center;font-size:12px;min-height:20px;padding:3px}#help{text-align:center;font-size:11px;color:#a48da4;margin:5px}
-</style></head><body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · CHRISTMAS · 1.1</small></div><a href="./">游戏大厅</a></header>
-<canvas id="c" width="840" height="1200" aria-label="果冻贴纸托盘和零件盒"></canvas><div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="undo">撤销</button><button id="remove">取下</button><button id="sound">♫ 音效</button><button id="demo">示范</button><button id="clear">清空</button></div><div id="status">从透明贴纸膜上揭下一枚，贴到托盘或其他果冻上。</div><div id="help">树叶由大到小叠放 · 星星、糖果与雪人自由组合</div></main>
+:root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
+</style></head>
+<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.0</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音效" aria-pressed="true">🔊</button></header>
+<div class="stats"><div class="stat">高度 / 分数<b id="score">0</b></div><div class="stat">最高分<b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
+<div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel">取消</button></div></div></div>
+<div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="pause">暂停</button><button id="restart">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip">拖动调整位置，松手落下。</span></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script>
 'use strict';
-const C=document.querySelector('#c'),c=C.getContext('2d'),W=420,H=600,$=id=>document.getElementById(id);
+const C=document.getElementById('c'),c=C.getContext('2d'),W=420,$=id=>document.getElementById(id);
 const D=[
 ['树干','disk',33,15,'amber'],['大树叶','disk',68,25,'green'],['中树叶','disk',54,24,'green'],['小树叶','disk',41,23,'green'],['树尖','disk',26,20,'green'],['金星','star',24,44,'gold'],['雪人身体','ball',26,50,'milk'],['雪人脑袋','head',20,39,'milk'],['圣诞帽','hat',23,27,'pink'],['莓果球','ball',15,30,'pink'],['紫水晶','ball',15,30,'purple'],['糖果杖','cane',18,42,'pink'],['音符','note',18,37,'pink'],['礼物盒','gift',24,39,'pink'],['金铃铛','bell',19,33,'gold']];
 const P={green:['#245d24','#83d747','#d8ffb2','#4da42a'],amber:['#84462c','#d99254','#ffe2b5','#b77838'],gold:['#a97421','#f4c765','#fff4b6','#d8a139'],pink:['#a33861','#f68bab','#ffe3ed','#e35c8c'],purple:['#7444a2','#bd94eb','#f4e1ff','#a274cf'],milk:['#a7a0c4','#ede8fc','#ffffff','#d9d3ef']};
-let nodes=[],history=[],angle=0,goal=0,selected=-1,chosen=null,drag=null,id=1,sound=true,ac;
+const angle=0;
 function rgba(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+[n>>16,(n>>8)&255,n&255,a].join(',')+')'}
 function ell(x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2)}
 function proj(x,z,h=0){const u=x*Math.cos(angle)-z*Math.sin(angle),v=x*Math.sin(angle)+z*Math.cos(angle);return{x:210+u,y:277+v*.49-h,v}}
@@ -55,52 +59,193 @@ function piece(t,x,y,s=1,alpha=1){let d=D[t],[n,k,r,h,col]=d,co=P[col];c.save();
  }c.restore()}
 function tray(dy=0){c.beginPath();for(let i=0;i<=180;i++){let a=i/180*Math.PI*2,k=1+.065*Math.cos(a*5+.3)+.026*Math.sin(a*3);let q=proj(158*Math.cos(a)*k,108*Math.sin(a)*k,-dy);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y)}c.closePath()}
 function drawTray(){ell(210,301,164,61);let sh=c.createRadialGradient(210,301,10,210,301,164);sh.addColorStop(0,'#8e729538');sh.addColorStop(1,'#8e729500');c.fillStyle=sh;c.fill();tray(9);let g=c.createLinearGradient(45,0,375,0);g.addColorStop(0,'#8bbacaaa');g.addColorStop(.19,'#fff');g.addColorStop(.48,'#b2c5dbbb');g.addColorStop(.75,'#fff8');g.addColorStop(1,'#90b6ca');c.fillStyle=g;c.fill();c.strokeStyle='#9dbbce';c.stroke();tray();g=c.createLinearGradient(60,230,330,330);g.addColorStop(0,'#faffffdf');g.addColorStop(.45,'#e0effb85');g.addColorStop(.75,'#f9e8f689');g.addColorStop(1,'#bce5e7af');c.fillStyle=g;c.fill();c.strokeStyle='#b4cdda';c.lineWidth=4;c.stroke();c.strokeStyle='#ffffffeb';c.lineWidth=1.6;c.stroke();c.save();c.translate(210,277);c.scale(.945,.91);c.translate(-210,-277);tray();c.strokeStyle='#ffffffbd';c.lineWidth=2;c.stroke();c.restore();c.font='italic 18px Georgia';c.fillStyle='#b98ba45c';c.textAlign='center';c.fillText('Merry Jelly',210,307)}
-function ordered(){return nodes.slice().sort((a,b)=>proj(a.x,a.z).v+a.y*.25-proj(b.x,b.z).v-b.y*.25||a.id-b.id)}
-function draw(){c.setTransform(C.width/W,0,0,C.height/H,0,0);c.clearRect(0,0,W,H);c.save();c.beginPath();if(c.roundRect)c.roundRect(5,4,410,373,18);else c.rect(5,4,410,373);c.clip();let g=c.createLinearGradient(0,0,420,380);g.addColorStop(0,'#fff9f2');g.addColorStop(.55,'#fbeaf0');g.addColorStop(1,'#e7e6fa');c.fillStyle=g;c.fillRect(0,0,W,380);for(let x=12;x<W;x+=24)for(let y=12;y<380;y+=24){ell(x,y,1,1);c.fillStyle='#bd9db414';c.fill()}c.font='600 12px system-ui';c.textAlign='left';c.fillStyle='#a78ba4';c.fillText('我的水晶小世界',20,27);c.font='10px system-ui';c.fillText(nodes.length+' 枚果冻',20,44);drawTray();
- if(!nodes.length){c.textAlign='center';c.fillStyle='#b39aae';c.font='13px system-ui';c.fillText('把第一枚果冻放在托盘上',210,194)}
- for(let n of nodes.filter(n=>n.y===0)){let q=proj(n.x,n.z);ell(q.x,q.y+2,D[n.t][2]*.9,D[n.t][2]*.24);c.fillStyle='#94768a26';c.fill()}
- for(let n of ordered()){let q=proj(n.x,n.z,n.y);piece(n.t,q.x,q.y);if(n.id===chosen){c.setLineDash([3,4]);ell(q.x,q.y-D[n.t][3]*.43,D[n.t][2]+5,D[n.t][3]*.5+8);c.strokeStyle='#b883b7';c.lineWidth=1.2;c.stroke();c.setLineDash([])}}c.restore();
- c.font='600 13px system-ui';c.textAlign='left';c.fillStyle='#997a97';c.fillText('透明浮雕贴纸膜',12,398);c.textAlign='right';c.font='10px system-ui';c.fillText('揭下 · 无限补充',406,398);
- // One transparent release liner instead of a tray of individual UI buttons.
- c.save();c.beginPath();c.roundRect?c.roundRect(6,405,408,190,15):c.rect(6,405,408,190);c.shadowColor='#a181a337';c.shadowBlur=10;c.shadowOffsetY=4;let film=c.createLinearGradient(6,405,414,595);film.addColorStop(0,'#ffffffb9');film.addColorStop(.37,'#e8d7e950');film.addColorStop(.6,'#ffffff9c');film.addColorStop(1,'#e2d9ef8a');c.fillStyle=film;c.fill();c.restore();c.lineWidth=1.6;c.strokeStyle='#ffffffdc';c.stroke();c.lineWidth=.7;c.strokeStyle='#c9bbc88c';c.stroke();
- c.save();c.beginPath();c.moveTo(8,430);c.lineTo(131,406);c.lineTo(154,406);c.lineTo(8,451);c.closePath();c.fillStyle='#ffffff42';c.fill();c.restore();
- for(let i=0;i<D.length;i++){let x=6+i%5*82,y=407+Math.floor(i/5)*63,d=D[i],isDisk=d[1]==='disk',held=drag&&drag.source==='shelf'&&drag.t===i&&drag.moved;
-  c.save();c.translate(x+39,y+25);
-  if(selected===i){ell(0,0,34,23);c.fillStyle='#d5b9e038';c.fill()}
-  if(held){c.setLineDash([2,3]);ell(0,0,Math.min(31,d[2]),21);c.strokeStyle='#b39eaf8a';c.lineWidth=1;c.stroke()}
-  else if(isDisk){let r=Math.min(30,Math.max(13,d[2]*.48));gelFace(r,0,.76,d[4],.12)}
-  else {let sc=Math.min(.90,58/(2*d[2]),43/d[3]);piece(i,0,d[3]*sc*.5,sc)}
-  c.restore();c.font='9px system-ui';c.textAlign='center';c.fillStyle='#a0879e';c.fillText(d[0],x+39,y+55)
+
+/* The original translucent gel artwork above is kept separate from physics. */
+const TREE=[0,1,2,3,4,5],BASE_W=314,LEFT=(W-BASE_W)/2,RIGHT=(W+BASE_W)/2,STEP=1000/60;
+let H=540,cssScale=1,pixelRatio=1,camera=495,engine=null,platform=null,blocks=[],pending=null,phase='ready',mode='endless',score=0,placed=0,bonus=0,stable=0,elapsed=0,clock=0,acc=0,lastFrame=0,shakeStart=-1000,shakePower=0,pointer=null,modal=null,modalBefore=null,sound=true,audio=null,raf=0,lastType=-1;
+const M=window.Matter;
+function storageGet(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
+function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+function bestKey(){return 'jellyStack.v2.best.'+mode}
+function updateHUD(){ $('score').textContent=score;$('best').textContent=storageGet(bestKey());$('progressLabel').firstChild.nodeValue=mode==='tree'?'挑战加分':'放稳块数';$('progress').textContent=mode==='tree'?bonus:placed; }
+function status(t){$('tip').textContent=t}
+function controls(){const allow=phase==='ready'&&!modal;$('left').disabled=$('right').disabled=!allow;$('pause').disabled=phase==='over'||phase==='won'||!!modal;$('pause').textContent=phase==='paused'?'继续':'暂停';$('restart').disabled=!!modal;$('mode').disabled=!!modal;$('next').textContent=phase==='ready'&&pending?'本回合：'+D[pending.t][0]+(mode==='tree'?' · '+(placed+1)+'/6':''):''}
+function beep(f=680,volume=.045){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.66,t+.11);g.gain.setValueAtTime(Math.max(.001,volume),t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+function unlock(){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch(e){}}
+function polygon(t){
+ const [name,k,r,h]=D[t],v=[];
+ if(k==='disk'){
+  // Flatter central support surfaces approximate the original 2.5D gel disc.
+  return [[-r*.48,-h-r*.34],[r*.48,-h-r*.34],[r*.86,-h-r*.16],[r*.97,-h+r*.09],[r*.98,r*.12],[r*.76,r*.31],[r*.43,r*.37],[-r*.43,r*.37],[-r*.76,r*.31],[-r*.98,r*.12],[-r*.97,-h+r*.09],[-r*.86,-h-r*.16]];
  }
- if(drag&&drag.moved){
-  c.save();c.translate(drag.x,drag.y-10);c.rotate(-.07);c.shadowColor='#71607840';c.shadowBlur=9;c.shadowOffsetY=7;
-  if(drag.y>377&&D[drag.t][1]==='disk')gelFace(D[drag.t][2]*.72,0,.70,D[drag.t][4],.1);else piece(drag.t,0,0,1,.94);c.restore()
+ if(k==='star'){for(let i=0;i<5;i++){let a=-Math.PI/2+i*Math.PI*2/5;v.push([Math.cos(a)*r*.96,-h*.5+Math.sin(a)*r*.96])}return v}
+ if(k==='ball'||k==='head'){for(let i=0;i<12;i++){let a=i*Math.PI/6;v.push([r*.96*Math.cos(a),-h*.5+h*.48*Math.sin(a)])}return v}
+ if(k==='gift')return [[-r+3,-h+3],[r-3,-h+3],[r,-h+8],[r,-3],[r-4,0],[-r+4,0],[-r,-3],[-r,-h+8]];
+ if(k==='hat')return [[-r,-7],[-r*.55,-h*.65],[0,-h],[r*.62,-h*.86],[r+3,-h*.55],[r+1,-3],[-r,-2]];
+ if(k==='cane')return [[-19,-33],[-12,-44],[3,-45],[15,-39],[17,-28],[5,-10],[-6,1],[-16,-4],[-10,-17]];
+ if(k==='note')return [[-r,-9],[-r*.45,-h+4],[r,-h],[r+1,-9],[r*.65,0],[-r*.55,0]];
+ return [[-r,-5],[-r*.63,-h*.65],[-r*.31,-h*.9],[0,-h],[r*.31,-h*.9],[r*.63,-h*.65],[r,-5],[r*.40,0],[-r*.40,0]];
+}
+const SHAPES=M?D.map((d,t)=>{let verts=M.Vertices.hull(polygon(t).map(([x,y])=>({x,y})));let center=M.Vertices.centre(verts);return{verts,center,local:verts.map(p=>({x:p.x-center.x,y:p.y-center.y}))}}):[];
+function extents(t,a){let s=SHAPES[t].local,co=Math.cos(a),si=Math.sin(a),xs=s.map(p=>p.x*co-p.y*si),ys=s.map(p=>p.x*si+p.y*co);return{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)}}
+function highest(){return blocks.length?Math.min(0,...blocks.map(b=>b.bounds.min.y)):0}
+function heightScore(){return Math.max(0,Math.round(-highest()))}
+function pick(){if(mode==='tree')return TREE[placed];let t=Math.floor(Math.random()*D.length);if(t===lastType)t=(t+1+Math.floor(Math.random()*(D.length-1)))%D.length;lastType=t;return t}
+function resize(){const r=$('stage').getBoundingClientRect();if(r.width<=0||r.height<=0)return;cssScale=r.width/W;H=r.height/cssScale;pixelRatio=Math.min(window.devicePixelRatio||1,2.5);C.width=Math.max(1,Math.round(r.width*pixelRatio));C.height=Math.max(1,Math.round(r.height*pixelRatio));if(!blocks.length)camera=H-31;draw()}
+function targetCamera(){return Math.max(H-31,-highest()+Math.min(205,H*.51))}
+function spawn(){pending={t:pick(),x:W/2,a:0};if(pending.t===undefined){finish(true);return}phase='ready';stable=elapsed=0;pointer=null;status('拖动调整位置，松手落下。');controls()}
+function reset(newMode=mode){
+ if(!M)return;
+ if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}}
+ pointer=null;modal=null;modalBefore=null;$('shade').hidden=true;
+ if(engine){M.Events.off(engine);M.Composite.clear(engine.world,false,true);M.Engine.clear(engine)}
+ engine=M.Engine.create({enableSleeping:true,positionIterations:12,velocityIterations:10,constraintIterations:3,gravity:{x:0,y:1,scale:.001}});
+ platform=M.Bodies.rectangle(W/2,8,BASE_W,16,{isStatic:true,friction:.8,frictionStatic:1.2,restitution:.05,label:'tray'});
+ M.Composite.add(engine.world,platform);
+ M.Events.on(engine,'collisionStart',onImpact);
+ blocks=[];pending=null;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;camera=H-31;updateHUD();spawn();draw()
+}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function ghostPosition(){
+ let e=extents(pending.t,pending.a),top=highest(),maxY=top-e.maxY-24,desired=pending.fingerY===undefined?Math.min(top-e.maxY-74,112-camera):pending.fingerY-60/cssScale-camera;
+ let minY=16-camera-e.minY,y=Math.min(maxY,Math.max(minY,desired));
+ return{x:clamp(pending.x,8-e.minX,W-8-e.maxX),y,e}
+}
+function release(){
+ if(phase!=='ready'||!pending||modal)return;
+ const g=ghostPosition(),t=pending.t,a=pending.a,shape=SHAPES[t],color=D[t][4];
+ const density={green:.0011,amber:.00135,gold:.00125,pink:.00094,purple:.00102,milk:.00116}[color];
+ const b=M.Bodies.fromVertices(g.x,g.y,[shape.verts.map(v=>({x:v.x,y:v.y}))],{friction:t<=4?.78:.66,frictionStatic:1.05,frictionAir:.012,restitution:t<=4?.055:.085,density,sleepThreshold:75,label:D[t][0]},true);
+ M.Body.setAngle(b,a);M.Body.setVelocity(b,{x:0,y:0});M.Body.setAngularVelocity(b,0);
+ b.plugin.jelly={t,center:shape.center,impactAt:-1000,impactPower:0};
+ M.Composite.add(engine.world,b);blocks.push(b);pending=null;phase='falling';elapsed=stable=0;status('等待果冻放稳…');controls()
+}
+function onImpact(event){
+ for(const pair of event.pairs){
+  const A=pair.bodyA.parent||pair.bodyA,B=pair.bodyB.parent||pair.bodyB;
+  let va=A.velocity||{x:0,y:0},vb=B.velocity||{x:0,y:0},n=pair.collision.normal;
+  let impact=Math.abs((va.x-vb.x)*n.x+(va.y-vb.y)*n.y);
+  if(impact<.85)continue;
+  const strength=clamp(impact/85,.025,.17);
+  for(const b of [A,B])if(b.plugin&&b.plugin.jelly){const j=b.plugin.jelly;if(clock-j.impactAt>90||strength>j.impactPower){j.impactAt=clock;j.impactPower=strength}}
+  if(impact>2){shakeStart=clock;shakePower=clamp(impact*.0008,.001,.009);beep(420+Math.min(impact,12)*25,Math.min(.055,.012+impact*.003))}
  }
- $('undo').disabled=!history.length;$('remove').disabled=chosen===null}
-function animate(){if(Math.abs(goal-angle)>.001){angle+=(goal-angle)*.18;draw()}else if(angle!==goal){angle=goal;draw()}requestAnimationFrame(animate)}
-function msg(s){$('status').textContent=s}
-function save(){history.push(JSON.stringify(nodes));if(history.length>100)history.shift()}
-function ping(f=650){if(!sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.58,t+.13);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.19);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.2)}catch(e){}}
-function children(i){let a=[i];for(let j=0;j<a.length;j++)for(let n of nodes)if(n.parent===a[j]&&!a.includes(n.id))a.push(n.id);return a}
-function hit(x,y){return ordered().reverse().find(n=>{let q=proj(n.x,n.z,n.y),d=D[n.t],ry=d[3]*.6+(d[1]==='disk'?d[2]*.35:0)+5;return ((x-q.x)/(d[2]+6))**2+((y-q.y+d[3]*.45)/ry)**2<=1})}
-function place(t,x,y,ignore=[]){let pos=inv(x,y),h=0,parent=null;const near=nodes.filter(n=>!ignore.includes(n.id)).filter(n=>{let q=proj(n.x,n.z,n.y),d=D[n.t];return Math.abs(x-q.x)<d[2]+22&&Math.abs(y-q.y+d[3]*.5)<d[3]+d[2]*.46+25}),tree=near.filter(n=>n.t<=4),top=a=>a.slice().sort((a,b)=>b.y+D[b.t][3]-a.y-D[a.t][3])[0];
- let anchor=t>0&&t<=4?top(tree):t===7?top(near.filter(n=>n.t===6)):t===8?top(near.filter(n=>n.t===7)):null;
- if(t===5&&tree.length){let n=top(tree),q=proj(n.x,n.z,n.y);if(y<q.y-D[n.t][3]*.6)anchor=n}
- if(anchor){pos={x:anchor.x,z:anchor.z};h=anchor.y+D[anchor.t][3]*.88;parent=anchor.id}
- else if([5,9,10,11,12,14].includes(t)&&tree.length){let n=tree.sort((a,b)=>Math.abs(y-proj(a.x,a.z,a.y).y+D[a.t][3]*.5)-Math.abs(y-proj(b.x,b.z,b.y).y+D[b.t][3]*.5))[0],q=proj(n.x,n.z,n.y),r=D[n.t][2]*.81,dx=Math.max(-r*.95,Math.min(r*.95,x-q.x)),dz=Math.sqrt(Math.max(0,r*r-dx*dx));pos={x:n.x+dx*Math.cos(angle)+dz*Math.sin(angle),z:n.z-dx*Math.sin(angle)+dz*Math.cos(angle)};h=n.y+D[n.t][3]*.19;parent=n.id}
- if(parent===null){let z=Math.hypot(pos.x/137,pos.z/87);if(z>1){pos.x/=z;pos.z/=z}}
- return{x:pos.x,z:pos.z,y:h,parent}}
-function put(t,x,y,old){let ids=old?children(old.id):[],a=place(t,x,y,ids);save();if(old){let dx=a.x-old.x,dz=a.z-old.z,dy=a.y-old.y;for(let n of nodes)if(ids.includes(n.id)){n.x+=dx;n.z+=dz;n.y+=dy}old.parent=a.parent;chosen=old.id}else{nodes.push({id:id++,t,...a});chosen=null}selected=-1;ping(640+Math.random()*210);msg(a.parent!==null?'贴合成功！':'贴好啦！');draw()}
-function point(e){let r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
-function shelf(q){let a=Math.floor((q.x-6)/82),b=Math.floor((q.y-407)/63);return a>=0&&a<5&&b>=0&&b<3?a+b*5:-1}
-C.addEventListener('pointerdown',e=>{e.preventDefault();let q=point(e),t=shelf(q);C.setPointerCapture(e.pointerId);if(t>=0){selected=t;chosen=null;drag={t,...q,sx:q.x,sy:q.y,source:'shelf',moved:false};msg('已揭起 '+D[t][0]+'，拖动或点击托盘。')}else if(q.y<377){let n=selected<0?hit(q.x,q.y):null;if(n){chosen=n.id;drag={t:n.t,old:n,...q,sx:q.x,sy:q.y,source:'piece',moved:false};msg('已选中 '+D[n.t][0])}else if(selected>=0){drag={t:selected,...q,sx:q.x,sy:q.y,source:'stage',moved:false}}else chosen=null}draw()});
-C.addEventListener('pointermove',e=>{if(!drag)return;let q=point(e);drag.x=q.x;drag.y=q.y;if(Math.hypot(q.x-drag.sx,q.y-drag.sy)>5)drag.moved=true;draw()});
-C.addEventListener('pointerup',e=>{if(!drag)return;let d=drag,q=point(e);drag=null;if(q.x>5&&q.x<415&&q.y>5&&q.y<377&&(d.moved||d.source==='stage'))put(d.t,q.x,q.y,d.old);else draw()});
-C.addEventListener('pointercancel',()=>{drag=null;draw()});
-$('left').onclick=()=>{goal-=Math.PI/6;chosen=null;draw()};$('right').onclick=()=>{goal+=Math.PI/6;chosen=null;draw()};$('undo').onclick=()=>{if(history.length){nodes=JSON.parse(history.pop());chosen=null;selected=-1;draw();msg('撤销完成。')}};
-$('remove').onclick=()=>{let n=nodes.find(n=>n.id===chosen);if(!n)return;save();let ids=children(n.id);for(let a of nodes)if(ids.includes(a.id)&&a.id!==n.id){a.y=Math.max(0,a.y-D[n.t][3]*.88);if(a.parent===n.id)a.parent=n.parent}nodes=nodes.filter(a=>a.id!==n.id);chosen=null;ping(430);draw()};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♫ 音效':'♪ 静音';if(sound)ping()};
-$('clear').onclick=()=>{save();nodes=[];chosen=null;selected=-1;draw();msg('空托盘准备好了。')};
-$('demo').onclick=()=>{save();nodes=[];chosen=null;selected=-1;angle=goal=0;let add=(t,x,z,y,parent=null)=>{let i=id++;nodes.push({id:i,t,x,z,y,parent});return i};let x=-62,h=0,parent=null;for(let t of [0,1,2,3,4]){parent=add(t,x,0,h,parent);h+=D[t][3]*.88}add(5,x,0,h,parent);let a=nodes[1],b=nodes[2],d=nodes[3];add(10,x-32,45,a.y+5,a.id);add(12,x+27,53,a.y+5,a.id);add(5,x-6,43,b.y+6,b.id);add(11,x-31,25,d.y+4,d.id);add(9,x+27,25,d.y+4,d.id);let body=add(6,64,8,0),head=add(7,64,8,43,body);add(8,64,8,77,head);add(13,106,39,0);ping(830);draw();msg('示范作品：每一枚都可以移动或取下。')};
-draw();animate();
+}
+function isLost(b){
+ // Overhangs are allowed while still supported. A piece beyond the edge
+ // and past the platform plane, or fully outside the footprint, has fallen.
+ return b.bounds.min.y>17||b.position.y>35||(b.bounds.max.y>2&&(b.position.x<LEFT||b.position.x>RIGHT))||b.bounds.max.x<LEFT-3||b.bounds.min.x>RIGHT+3;
+}
+function supportedBy(upper,lower){
+ const overlap=Math.min(upper.bounds.max.x,lower.bounds.max.x)-Math.max(upper.bounds.min.x,lower.bounds.min.x);
+ const smaller=Math.min(upper.bounds.max.x-upper.bounds.min.x,lower.bounds.max.x-lower.bounds.min.x);
+ if(overlap<Math.max(6,smaller*.24)||upper.position.y>=lower.position.y)return false;
+ if(Math.abs(upper.position.x-lower.position.x)>(lower.bounds.max.x-lower.bounds.min.x)*.58)return false;
+ const pairs=engine.pairs.list||[];
+ const touching=pairs.some(p=>p.isActive&&((p.bodyA.parent===upper&&p.bodyB.parent===lower)||(p.bodyA.parent===lower&&p.bodyB.parent===upper)));
+ return touching||Math.abs(upper.bounds.max.y-lower.bounds.min.y)<=12;
+}
+function treeCorrect(){
+ const base=blocks[0];if(!base||Math.abs(base.bounds.max.y)>12||base.position.x<LEFT||base.position.x>RIGHT)return false;
+ return blocks.every((b,i)=>i===0||supportedBy(b,blocks[i-1]));
+}
+function accept(){
+ if(mode==='tree'&&!treeCorrect()){finish(false,'这一块没有稳稳叠在上一层。');return}
+ score=heightScore();placed++;if(mode==='tree')bonus+=10;
+ if(score>storageGet(bestKey()))storageSet(bestKey(),score);
+ updateHUD();beep(870,.035);
+ if(mode==='tree'&&placed===TREE.length){finish(true);return}
+ spawn()
+}
+function step(){
+ if(!engine||modal||phase==='paused'||phase==='over'||phase==='won')return;
+ clock+=STEP;
+ M.Engine.update(engine,STEP);
+ if(blocks.some(isLost)){finish(false,'有果冻掉出了底座！');return}
+ if(phase==='falling'){
+  elapsed+=STEP;
+  let quiet=blocks.every(b=>b.isSleeping||(b.speed<.18&&b.angularSpeed<.012));
+  stable=quiet?stable+STEP:0;
+  if(stable>=1500){accept();return}
+  if(stable>0)status('保持平衡… '+Math.min(100,Math.floor(stable/15))+'%');
+  else status('等待果冻放稳…');
+ }
+}
+function modalShow(title,text,ok,handler,cancelHandler){
+ modal={handler,cancelHandler};$('modalTitle').textContent=title;$('modalText').textContent=text;$('ok').textContent=ok;$('cancel').hidden=!cancelHandler;$('shade').hidden=false;controls()
+}
+function modalClose(){modal=null;$('shade').hidden=true;controls()}
+function finish(win,reason=''){
+ phase=win?'won':'over';pending=null;pointer=null;controls();updateHUD();
+ status(win?'圣诞树搭建完成！':'本局结束。');
+ modalShow(win?'圣诞树完成！':'果冻塔倒塌了', (win?'六层全部放稳，星星也戴好啦！':reason||'重心失去平衡。')+'\n本局得分：'+score+'\n最高分：'+storageGet(bestKey())+(mode==='tree'?'\n挑战加分：'+bonus+' / 60':''),'再来一局',()=>reset(mode),null)
+}
+function askRestart(nextMode=mode){
+ if(modal)return;
+ if(!blocks.length&&phase==='ready'&&nextMode!==mode){reset(nextMode);return}
+ modalBefore=phase;
+ if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}
+ modalShow('重新开始？','当前这一局的堆叠进度将清空，最高分会保留。','确认重来',()=>reset(nextMode),()=>{$('mode').value=mode;phase=modalBefore;modalBefore=null;modalClose()})
+}
+function drawJelly(t,x,y,a=0,compression=0,alpha=1){
+ const center=SHAPES[t].center;c.save();c.translate(x,y);c.rotate(a);c.scale(1+compression*.6,1-compression);piece(t,-center.x,-center.y,1,alpha);c.restore()
+}
+function drawBase(){
+ const y=camera;if(y<-40||y>H+50)return;
+ c.save();c.translate(W/2,y);let t=(clock-shakeStart)/340,tilt=t>=0&&t<1?Math.sin(t*Math.PI*5)*shakePower*Math.pow(1-t,2):0;c.rotate(tilt);
+ c.scale(1,.30);c.translate(-210,-277);drawTray();c.restore()
+}
+function draw(){
+ if(!c||!M||!C.width)return;
+ c.setTransform(C.width/W,0,0,C.height/H,0,0);
+ c.clearRect(0,0,W,H);
+ let bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#fff9f2');bg.addColorStop(.55,'#fbeaf0');bg.addColorStop(1,'#e7e6fa');c.fillStyle=bg;c.fillRect(0,0,W,H);
+ for(let x=12;x<W;x+=24)for(let y=12;y<H;y+=24){ell(x,y,1,1);c.fillStyle='#bd9db414';c.fill()}
+ if(camera>H+50){c.font='14px system-ui';c.fillStyle='#765970';c.textAlign='center';c.fillText('底座在下方 ↓',W/2,H-12)}
+ drawBase();
+ if(pending&&phase==='ready'){
+  let g=ghostPosition(),gy=g.y+camera,ground=clamp(camera,0,H-11);
+  c.save();c.strokeStyle='#ad78a66b';c.lineWidth=1.6;c.beginPath();c.moveTo(g.x,gy+g.e.maxY+3);c.lineTo(g.x,ground);c.stroke();
+  c.strokeStyle='#ad78a68c';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(g.x+g.e.minX,ground);c.lineTo(g.x+g.e.maxX,ground);c.stroke();c.restore()
+ }
+ for(const b of blocks){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let u=(clock-j.impactAt)/150,compress=u>=0&&u<1?j.impactPower*Math.sin(u*Math.PI*2)*Math.pow(1-u,.8):0;drawJelly(j.t,b.position.x,y,b.angle,compress)}
+ if(pending&&phase==='ready'){let g=ghostPosition();drawJelly(pending.t,g.x,g.y+camera,pending.a,0,.96)}
+ if(phase==='paused'&&!modal){c.fillStyle='#f7edf4ba';c.fillRect(0,0,W,H);c.fillStyle='#694866';c.textAlign='center';c.font='bold 25px system-ui';c.fillText('已暂停',W/2,H/2);c.font='14px system-ui';c.fillText('点下方「继续」恢复游戏',W/2,H/2+27)}
+}
+function loop(now){
+ if(!lastFrame)lastFrame=now;
+ const dt=Math.min(50,Math.max(0,now-lastFrame));lastFrame=now;
+ if(phase!=='paused'&&!modal&&phase!=='over'&&phase!=='won'){
+  acc+=dt;while(acc>=STEP){step();acc-=STEP;if(modal||phase==='over'||phase==='won'){acc=0;break}}
+  let dest=targetCamera();camera+=(dest-camera)*(1-Math.exp(-dt/115));if(Math.abs(dest-camera)<.2)camera=dest;
+ }else acc=0;
+ draw();raf=requestAnimationFrame(loop)
+}
+function point(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/cssScale,y:(e.clientY-r.top)/cssScale}}
+function move(e){if(!pending)return;const q=point(e);pending.x=q.x;pending.fingerY=q.y}
+C.addEventListener('pointerdown',e=>{
+ if(phase!=='ready'||modal||pointer!==null||!pending||e.button>0)return;
+ e.preventDefault();unlock();pointer=e.pointerId;C.setPointerCapture(pointer);move(e)
+},{passive:false});
+C.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;e.preventDefault();move(e)},{passive:false});
+C.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;e.preventDefault();move(e);pointer=null;release()},{passive:false});
+function cancelPointer(e){if(e.pointerId!==pointer)return;pointer=null;if(pending)delete pending.fingerY}
+C.addEventListener('pointercancel',cancelPointer);C.addEventListener('lostpointercapture',cancelPointer);
+C.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+function rotate(dir){if(phase==='ready'&&pending&&!modal){pending.a+=dir*Math.PI/12;beep(530,.018)}}
+$('left').onclick=()=>rotate(-1);$('right').onclick=()=>rotate(1);
+$('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=modalBefore;modalBefore=null;status(phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{modalBefore=phase;phase='paused';if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
+$('restart').onclick=()=>askRestart();
+$('mode').onchange=e=>{let next=e.target.value;if(next!==mode){if(phase==='won'||phase==='over')reset(next);else askRestart(next)}};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');$('sound').setAttribute('aria-pressed',String(sound));if(sound){unlock();beep()}};
+$('ok').onclick=()=>{if(modal)modal.handler()};
+$('cancel').onclick=()=>{if(modal&&modal.cancelHandler)modal.cancelHandler()};
+document.addEventListener('visibilitychange',()=>{lastFrame=0;acc=0;if(document.hidden&&(phase==='ready'||phase==='falling')&&!modal){$('pause').click()}});
+if(!M){
+ status('物理引擎加载失败，请检查网络并刷新页面。');
+ $('left').disabled=$('right').disabled=$('pause').disabled=$('restart').disabled=$('mode').disabled=true;
+}else{
+ reset();resize();if(window.ResizeObserver)new ResizeObserver(resize).observe($('stage'));else window.addEventListener('resize',resize);raf=requestAnimationFrame(loop);
+}
 </script></body></html>
