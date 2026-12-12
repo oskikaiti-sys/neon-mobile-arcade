@@ -3,7 +3,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
 #sandboxTools{display:flex;gap:5px;flex-shrink:0}#sandboxTools[hidden]{display:none}#sandboxTools button{flex:1;min-height:34px;padding:4px 6px;font-size:14px}#sandboxTools button.active{background:#e8d4e8;border-color:#ba94ba}#sandboxTools button:last-child{flex:.75}header{flex-wrap:wrap}header h1{font-size:clamp(17px,5vw,22px)}header small{font-size:12px}#mode{max-width:none;flex:1;min-width:0}#navline{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;font-size:14px}#navline a{color:#654560;text-decoration:none;font-weight:700}#arcade-language{min-height:30px;padding:3px 8px;font-size:13px}.stat{white-space:normal;line-height:1.2}.tools button,#sandboxTools button{white-space:normal;line-height:1.15;min-width:0;overflow-wrap:anywhere}.tools button{font-size:14px}#sandboxTools button{font-size:13px}@media(max-height:490px){#navline{gap:4px}#arcade-language{min-height:25px}header small{display:none}}</style></head>
-<body><main><div id="navline"><a href="./" data-i18n="游戏大厅">游戏大厅</a><select id="arcade-language" aria-label="语言" data-i18n-aria="语言"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select></div><header><div><h1 data-i18n="果冻叠叠乐">果冻叠叠乐</h1><small>JELLY ATELIER · 3.0</small></div><select id="mode" aria-label="游戏模式" data-i18n-aria="游戏模式"><option value="endless" data-i18n="无尽模式">无尽模式</option><option value="tree" data-i18n="圣诞树挑战">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" data-i18n-aria="关闭音乐和音效" aria-pressed="true">🔊</button></header>
+<body><main><div id="navline"><a href="./" data-i18n="游戏大厅">游戏大厅</a><select id="arcade-language" aria-label="语言" data-i18n-aria="语言"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="ja">日本語</option></select></div><header><div><h1 data-i18n="果冻叠叠乐">果冻叠叠乐</h1><small>JELLY ATELIER · 3.1</small></div><select id="mode" aria-label="游戏模式" data-i18n-aria="游戏模式"><option value="endless" data-i18n="无尽模式">无尽模式</option><option value="tree" data-i18n="圣诞树挑战">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" data-i18n-aria="关闭音乐和音效" aria-pressed="true">🔊</button></header>
 <div class="stats"><div class="stat"><span id="scoreLabel" data-i18n="高度 / 分数">高度 / 分数</span><b id="score">0</b></div><div class="stat"><span id="bestLabel" data-i18n="最高分">最高分</span><b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
 <div id="sandboxTools" hidden><button id="singleTool" class="active" data-i18n="单片拿取">单片拿取</button><button id="pushTool" data-i18n="推动">推动</button><button id="groupTool" data-i18n="整组移动">整组移动</button><button id="straighten" data-i18n="摆正">摆正</button></div><div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下" data-i18n-aria="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel" data-i18n="取消">取消</button></div></div></div>
 <div class="tools"><button id="left" data-i18n="↶ 左转">↶ 左转</button><button id="right" data-i18n="右转 ↷">右转 ↷</button><button id="pause" data-i18n="暂停">暂停</button><button id="restart" data-i18n="重来">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip" data-i18n="拖动调整位置，松手落下。">拖动调整位置，松手落下。</span></div></main>
@@ -89,11 +89,11 @@ const M=window.Matter;
 const tr=k=>window.ArcadeLang?window.ArcadeLang.t(k):k;
 let tipSource='';
 function localized(s){return Object.keys(JELLY_KEYS).sort((a,b)=>b.length-a.length).reduce((out,key)=>out.split(key).join(tr(key)),String(s))}
-const JELLY_KEYS={"果冻叠叠乐":1,"圣诞果冻 · 物理平衡挑战 · 雪人与圣诞树 · 自由贴纸沙盒":1,"▶ 开始果冻叠叠乐":1,"游戏大厅":1,"语言":1,"游戏模式":1,"无尽模式":1,"圣诞树挑战":1,"关闭音乐和音效":1,"开启音乐和音效":1,"高度 / 分数":1,"最高分":1,"放稳块数":1,"挑战加分":1,"单片拿取":1,"推动":1,"整组移动":1,"摆正":1,"果冻物理叠叠乐，拖动并松手放下":1,"取消":1,"↶ 左转":1,"右转 ↷":1,"暂停":1,"继续":1,"重来":1,"拖动调整位置，松手落下。":1,"树干":1,"大树叶":1,"中树叶":1,"小树叶":1,"树尖":1,"金星":1,"雪人身体":1,"雪人脑袋":1,"圣诞帽":1,"莓果球":1,"紫水晶":1,"糖果杖":1,"音符":1,"礼物盒":1,"金铃铛":1,"雪人底座":1,"本回合：":1,"挑战完成 · 自由装饰":1,"在左侧搭建圣诞树。":1,"在树旁放置雪人底座。":1,"在雪人底座上逐层叠放。":1,"等待果冻放稳…":1,"雪人底座需要放在圣诞树右边的托盘上。":1,"这一块没有稳稳叠在上一层。":1,"有果冻掉出了底座！":1,"保持平衡… ":1,"直接拿起任意单片果冻，松手重新堆叠。":1,"贴纸已取下，可以重新取用。":1,"贴好啦！还能继续装饰。":1,"把贴纸拖近树叶，或拖回上方取下。":1,"已选中 ":1,"物理推动":1,"整组已放下。":1,"这一片已放下，可以继续拿取其他果冻。":1,"果冻可以推散，再一块块叠好。":1,"拖动树或雪人，可整组搬到另一处。":1,"拖拽果冻施加物理力，可以推倒其他果冻。":1,"直接拿起一片果冻，松手后自然落下。":1,"这里被其他果冻占住了，先移开一点再摆正。":1,"已恢复这一组的整齐造型。":1,"已把这块果冻转正。":1,"装饰贴纸 · 无限取用":1,"圣诞树和雪人都完成啦！":1,"本局结束。":1,"圣诞摆件完成！":1,"果冻塔倒塌了":1,"圣诞树和戴帽子的雪人都稳稳站好啦！":1,"重心失去平衡。":1,"本局得分：":1,"最高分：":1,"挑战加分：":1,"再来一局":1,"重新开始？":1,"当前这一局的堆叠进度将清空，最高分会保留。":1,"确认重来":1,"底座在下方 ↓":1,"已暂停":1,"点下方「继续」恢复游戏":1,"直接拿取单片果冻，或取用上方装饰。":1,"已暂停。":1,"物理引擎加载失败，请检查网络并刷新页面。":1};
+const JELLY_KEYS={"装饰贴纸 · 礼物可堆叠":1,"礼物盒已放下，可以继续堆叠。":1,"礼物盒已收回。":1,"礼物盒最多放置24个，拖回上方可以收回。":1,"果冻叠叠乐":1,"圣诞果冻 · 物理平衡挑战 · 雪人与圣诞树 · 自由贴纸沙盒":1,"▶ 开始果冻叠叠乐":1,"游戏大厅":1,"语言":1,"游戏模式":1,"无尽模式":1,"圣诞树挑战":1,"关闭音乐和音效":1,"开启音乐和音效":1,"高度 / 分数":1,"最高分":1,"放稳块数":1,"挑战加分":1,"单片拿取":1,"推动":1,"整组移动":1,"摆正":1,"果冻物理叠叠乐，拖动并松手放下":1,"取消":1,"↶ 左转":1,"右转 ↷":1,"暂停":1,"继续":1,"重来":1,"拖动调整位置，松手落下。":1,"树干":1,"大树叶":1,"中树叶":1,"小树叶":1,"树尖":1,"金星":1,"雪人身体":1,"雪人脑袋":1,"圣诞帽":1,"莓果球":1,"紫水晶":1,"糖果杖":1,"音符":1,"礼物盒":1,"金铃铛":1,"雪人底座":1,"本回合：":1,"挑战完成 · 自由装饰":1,"在左侧搭建圣诞树。":1,"在树旁放置雪人底座。":1,"在雪人底座上逐层叠放。":1,"等待果冻放稳…":1,"雪人底座需要放在圣诞树右边的托盘上。":1,"这一块没有稳稳叠在上一层。":1,"有果冻掉出了底座！":1,"保持平衡… ":1,"直接拿起任意单片果冻，松手重新堆叠。":1,"贴纸已取下，可以重新取用。":1,"贴好啦！还能继续装饰。":1,"把贴纸拖近树叶，或拖回上方取下。":1,"已选中 ":1,"物理推动":1,"整组已放下。":1,"这一片已放下，可以继续拿取其他果冻。":1,"果冻可以推散，再一块块叠好。":1,"拖动树或雪人，可整组搬到另一处。":1,"拖拽果冻施加物理力，可以推倒其他果冻。":1,"直接拿起一片果冻，松手后自然落下。":1,"这里被其他果冻占住了，先移开一点再摆正。":1,"已恢复这一组的整齐造型。":1,"已把这块果冻转正。":1,"装饰贴纸 · 无限取用":1,"圣诞树和雪人都完成啦！":1,"本局结束。":1,"圣诞摆件完成！":1,"果冻塔倒塌了":1,"圣诞树和戴帽子的雪人都稳稳站好啦！":1,"重心失去平衡。":1,"本局得分：":1,"最高分：":1,"挑战加分：":1,"再来一局":1,"重新开始？":1,"当前这一局的堆叠进度将清空，最高分会保留。":1,"确认重来":1,"底座在下方 ↓":1,"已暂停":1,"点下方「继续」恢复游戏":1,"直接拿取单片果冻，或取用上方装饰。":1,"已暂停。":1,"物理引擎加载失败，请检查网络并刷新页面。":1};
 const DECOR_TYPES=[5,9,10,11,12,13,14];
 let ornaments=[],decorDrag=null,decorSelected=null,decorSerial=0;
 const DECOR_SCALE=.63,DECOR_BAR=88;
-let sandboxTool='single',bodySelected=null,bodyDrag=null,sandboxWalls=[],assemblyPose=new Map(),wornHat=null;
+let sandboxTool='single',bodySelected=null,bodyDrag=null,sandboxWalls=[],assemblyPose=new Map(),wornHat=null,lastDuang=-1000;
 function storageGet(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
 function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
 function bestKey(){return 'jellyStack.v2.best.'+mode}
@@ -226,7 +226,7 @@ function reset(newMode=mode){
  platform=M.Bodies.rectangle(W/2,8,BASE_W,16,{isStatic:true,friction:.8,frictionStatic:1.2,restitution:.05,label:'tray'});
  M.Composite.add(engine.world,platform);
  M.Events.on(engine,'collisionStart',onImpact);
- blocks=[];pending=null;ornaments=[];decorDrag=null;decorSelected=null;decorSerial=0;sandboxTool='single';bodySelected=null;bodyDrag=null;sandboxWalls=[];assemblyPose=new Map();wornHat=null;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;snowmanIssued.clear();camera=H-31;updateHUD();spawn();draw()
+ blocks=[];pending=null;ornaments=[];decorDrag=null;decorSelected=null;decorSerial=0;sandboxTool='single';bodySelected=null;bodyDrag=null;sandboxWalls=[];assemblyPose=new Map();wornHat=null;lastDuang=-1000;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;snowmanIssued.clear();camera=H-31;updateHUD();spawn();draw()
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function ghostPosition(){
@@ -234,27 +234,58 @@ function ghostPosition(){
  let minY=16-camera-e.minY,y=Math.min(maxY,Math.max(minY,desired));
  return{x:clamp(pending.x,8-e.minX,W-8-e.maxX),y,e}
 }
-function release(){
- if(phase!=='ready'||!pending||modal)return;
- const g=ghostPosition(),t=pending.t,a=pending.a,shape=SHAPES[t],color=D[t][4];
+function createJellyBody(t,g,a=0){
+ const shape=SHAPES[t],color=D[t][4];
  const density={green:.0011,amber:.00135,gold:.00125,pink:.00094,purple:.00102,milk:.00116,ice:.0014}[color];
  const opts={friction:t<=4||t===15?.78:.72,frictionStatic:1.05,frictionAir:.012,restitution:t<=4||t===15?.055:.075,density,sleepThreshold:75,label:D[t][0]};
  const b=t===15?makeCradle(opts):M.Bodies.fromVertices(g.x,g.y,[shape.verts.map(v=>({x:v.x,y:v.y}))],opts,true);
  if(t===15)M.Body.setPosition(b,{x:g.x,y:g.y});
  M.Body.setAngle(b,a);M.Body.setVelocity(b,{x:0,y:0});M.Body.setAngularVelocity(b,0);
- b.plugin.jelly={t,center:shape.center,impactAt:-1000,impactPower:0};
+ b.plugin.jelly={t,center:shape.center,impactAt:-1000,impactPower:0,impactAxis:Math.PI/2};return b
+}
+function release(){
+ if(phase!=='ready'||!pending||modal)return;
+ const g=ghostPosition(),b=createJellyBody(pending.t,g,pending.a);
  M.Composite.add(engine.world,b);blocks.push(b);pending=null;phase='falling';elapsed=stable=0;status('等待果冻放稳…');controls()
 }
+// A soft, pitched double rebound instead of the previous short electronic tap.
+function duang(impact){
+ if(!sound||!audio||audio.state!=='running'||clock-lastDuang<75)return;
+ lastDuang=clock;
+ try{
+  const now=audio.currentTime,base=145+Math.min(impact,14)*9,volume=clamp(.025+impact*.005,.028,.095);
+  for(const [delay,amp,ratio] of [[0,1,1],[.105,.35,.85]]){
+   const at=now+delay,o=audio.createOscillator(),g=audio.createGain();
+   o.type='sine';o.frequency.setValueAtTime(base*1.65*ratio,at);o.frequency.exponentialRampToValueAtTime(base*.72*ratio,at+.075);o.frequency.exponentialRampToValueAtTime(base*.52*ratio,at+.21);
+   g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(volume*amp,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.23);
+   o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.25);o.onended=()=>{o.disconnect();g.disconnect()}
+  }
+ }catch(e){}
+}
+function jellyBounce(j,now){
+ const u=(now-j.impactAt)/340;
+ if(u<0||u>=1)return 0;
+ // Quick squash, two visibly softer rebound cycles, then settle.
+ return j.impactPower*Math.sin(u*Math.PI*4.5)*Math.pow(1-u,1.65)*Math.exp(-u*1.4);
+}
 function onImpact(event){
+ let loudest=0;
  for(const pair of event.pairs){
   const A=pair.bodyA.parent||pair.bodyA,B=pair.bodyB.parent||pair.bodyB;
   let va=A.velocity||{x:0,y:0},vb=B.velocity||{x:0,y:0},n=pair.collision.normal;
-  let impact=Math.abs((va.x-vb.x)*n.x+(va.y-vb.y)*n.y);
-  if(impact<.85)continue;
-  const strength=clamp(impact/58,.035,.23);
-  for(const b of [A,B])if(b.plugin&&b.plugin.jelly){const j=b.plugin.jelly;if(clock-j.impactAt>90||strength>j.impactPower){j.impactAt=clock;j.impactPower=strength}}
-  if(impact>2){shakeStart=clock;shakePower=clamp(impact*.0008,.001,.009);beep(420+Math.min(impact,12)*25,Math.min(.055,.012+impact*.003))}
+  const p=pair.collision.supports?.[0]||{x:(A.position.x+B.position.x)/2,y:(A.position.y+B.position.y)/2};
+  const av=A.angularVelocity||0,bv=B.angularVelocity||0;
+  const vx=va.x-av*(p.y-A.position.y)-vb.x+bv*(p.y-B.position.y),vy=va.y+av*(p.x-A.position.x)-vb.y-bv*(p.x-B.position.x);
+  let impact=Math.abs(vx*n.x+vy*n.y);
+  if(impact<.45)continue;
+  const strength=clamp(impact/34,.035,.32);
+  for(const body of [A,B])if(body.plugin&&body.plugin.jelly){
+   const j=body.plugin.jelly;
+   if(clock-j.impactAt>95||strength>j.impactPower*0.85){j.impactAt=clock;j.impactPower=strength;j.impactAxis=Math.atan2(n.y,n.x)-body.angle}
+  }
+  loudest=Math.max(loudest,impact);
  }
+ if(loudest>1.0){shakeStart=clock;shakePower=clamp(loudest*.00065,.001,.008);duang(loudest)}
 }
 function isLost(b){
  // Overhangs are allowed while still supported. A piece beyond the edge
@@ -330,7 +361,7 @@ function decorTarget(t,x,y){
   if(!best||distance<best.distance)best={bodyId:b.id,x:ax-center.x,y:ay-center.y,a:b.angle,distance};
  }
  // Presents and bells may also sit on the open tray.
- if(!best&&(t===13||t===14)&&x>=LEFT+12&&x<=RIGHT-12&&Math.abs(y)<37){
+ if(!best&&t===14&&x>=LEFT+12&&x<=RIGHT-12&&Math.abs(y)<37){
   const e=extents(t,0);
   best={bodyId:null,x:clamp(x,LEFT+16,RIGHT-16),y:-e.maxY*DECOR_SCALE,a:0,distance:0}
  }
@@ -355,13 +386,20 @@ function decorMove(q){
  d.x=clamp(q.x+(d.old===null?0:d.dx),8,W-8);
  d.y=q.y+(d.old===null?-Math.min(38,30/cssScale):d.dy);
 }
+function addGift(d){
+ if(blocks.filter(b=>b.plugin.jelly.t===13).length>=24){status('礼物盒最多放置24个，拖回上方可以收回。');return false}
+ const e=extents(13,d.a),x=clamp(d.x,5-e.minX,W-5-e.maxX),y=Math.min(d.y-camera,-e.maxY-2),b=createJellyBody(13,{x,y},d.a);
+ let attempts=0;while(M.Query.collides(b,blocks).some(p=>p.depth>1.2)&&attempts++<100)M.Body.translate(b,{x:0,y:-4});
+ if(M.Query.collides(b,blocks).some(p=>p.depth>1.2))return false;
+ b.plugin.jelly.sandboxGift=true;blocks.push(b);M.Composite.add(engine.world,b);assemblyPose.set(b.id,{x:b.position.x,y:b.position.y,a:b.angle});bodySelected=b.id;decorSelected=null;status('礼物盒已放下，可以继续堆叠。');return true
+}
 function decorEnd(q){
- if(bodyDrag){endBodyDrag(false);return}
+ if(bodyDrag){if(q.y<=DECOR_BAR&&bodyDrag.b.plugin.jelly.sandboxGift&&bodyDrag.moved){const gift=bodyDrag.b;endBodyDrag(true);M.Composite.remove(engine.world,gift);blocks=blocks.filter(b=>b!==gift);assemblyPose.delete(gift.id);bodySelected=null;status('礼物盒已收回。');controls();return}endBodyDrag(false);return}
  const d=decorDrag;if(!d)return;
  if(!d.moved){decorDrag=null;controls();return}
  if(q.y<=DECOR_BAR){
   if(d.old!==null){ornaments=ornaments.filter(o=>o.id!==d.old);decorSelected=null;status('贴纸已取下，可以重新取用。');beep(440,.022)}
- }else{
+ }else if(d.t===13){addGift(d)}else{
   const target=decorTarget(d.t,d.x,d.y-camera);
   if(target){
    let o={id:d.old===null?++decorSerial:d.old,t:d.t,bodyId:target.bodyId,x:target.x,y:target.y,a:d.a-target.a};
@@ -380,7 +418,7 @@ function wearHat(force=false){const {head,hat}=hatPair();if(!head||!hat||wornHat
  M.Body.setAngle(hat,head.angle);M.Body.setPosition(hat,p);M.Body.setVelocity(hat,{...head.velocity});M.Body.setAngularVelocity(hat,head.angularVelocity);wake(head);wake(hat);const group=M.Body.nextGroup(true),headGroup=head.collisionFilter.group,hatGroup=hat.collisionFilter.group;head.collisionFilter.group=hat.collisionFilter.group=group;
  const links=[-9,9].map(x=>{const hc=SHAPES[7].center,tc=SHAPES[8].center,co=Math.cos(head.angle),si=Math.sin(head.angle);const rotate=(x,y)=>({x:x*co-y*si,y:x*si+y*co});return M.Constraint.create({bodyA:head,pointA:rotate(x-hc.x,-D[7][3]+3-hc.y),bodyB:hat,pointB:rotate(x-tc.x,-tc.y),length:0,stiffness:.94,damping:.16})});M.Composite.add(engine.world,links);wornHat={head,hat,links,headGroup,hatGroup};return true}
 function selectedMembers(b,tool=sandboxTool){if(tool==='group')return groupFor(b);return wornHat&&b===wornHat.head&&tool==='single'?[b,wornHat.hat]:[b]}
-function groupFor(b){return blocks.slice(blocks.indexOf(b)<6?0:6,blocks.indexOf(b)<6?6:10)}
+function groupFor(b){const i=blocks.indexOf(b);return i>=10?[b]:blocks.slice(i<6?0:6,i<6?6:10)}
 function bodyHit(q){
  const y=q.y-camera;
  const hits=blocks.slice().sort((a,b)=>a.position.y-b.position.y||b.id-a.id);
@@ -510,13 +548,13 @@ function drawDecorations(){
  c.save();c.beginPath();c.roundRect?c.roundRect(7,6,W-14,DECOR_BAR-6,13):c.rect(7,6,W-14,DECOR_BAR-6);
  const film=c.createLinearGradient(0,6,W,DECOR_BAR);film.addColorStop(0,'#ffffffdf');film.addColorStop(.5,'#f0dfe9c9');film.addColorStop(1,'#ffffffd6');
  c.fillStyle=film;c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.strokeStyle='#cdb6c99b';c.lineWidth=.8;c.stroke();
- c.font='600 14px system-ui';c.textAlign='center';c.fillStyle='#77536f';c.fillText(tr('装饰贴纸 · 无限取用'),W/2,25);
+ c.font='600 14px system-ui';c.textAlign='center';c.fillStyle='#77536f';c.fillText(tr('装饰贴纸 · 礼物可堆叠'),W/2,25);
  DECOR_TYPES.forEach((t,i)=>{const p=shelfSlot(i);drawOrnament(t,p.x,p.y+6,0)});
  c.restore();
  if(decorDrag&&decorDrag.moved){
   const d=decorDrag,target=decorTarget(d.t,d.x,d.y-camera);
-  if(target&&d.y>DECOR_BAR){const p=ornamentPosition({bodyId:target.bodyId,x:target.x,y:target.y,a:0});c.save();c.globalAlpha=.32;drawOrnament(d.t,p.x,p.y+camera,d.a,.45);c.restore()}
-  drawOrnament(d.t,d.x,d.y,d.a,.95)
+  if(d.t!==13&&target&&d.y>DECOR_BAR){const p=ornamentPosition({bodyId:target.bodyId,x:target.x,y:target.y,a:0});c.save();c.globalAlpha=.32;drawOrnament(d.t,p.x,p.y+camera,d.a,.45);c.restore()}
+  if(d.t===13)drawJelly(13,d.x,d.y,d.a,0,.95);else drawOrnament(d.t,d.x,d.y,d.a,.95)
  }
 }
 function modalShow(title,text,ok,handler,cancelHandler){
@@ -535,8 +573,8 @@ function askRestart(nextMode=mode){
  if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}
  modalShow('重新开始？','当前这一局的堆叠进度将清空，最高分会保留。','确认重来',()=>reset(nextMode),()=>{$('mode').value=mode;phase=modalBefore;modalBefore=null;modalClose()})
 }
-function drawJelly(t,x,y,a=0,compression=0,alpha=1){
- const center=SHAPES[t].center;c.save();c.translate(x,y);c.rotate(a);c.scale(1+compression*.78,1-compression);piece(t,-center.x,-center.y,1,alpha);c.restore()
+function drawJelly(t,x,y,a=0,compression=0,alpha=1,axis=Math.PI/2){
+ const center=SHAPES[t].center;c.save();c.translate(x,y);c.rotate(a);c.rotate(axis-Math.PI/2);c.scale(1+compression*.76,1-compression);c.rotate(Math.PI/2-axis);piece(t,-center.x,-center.y,1,alpha);c.restore()
 }
 function drawBase(){
  const y=camera;if(y<-40||y>H+50)return;
@@ -557,7 +595,7 @@ function draw(){
   c.save();c.strokeStyle='#ad78a66b';c.lineWidth=1.6;c.beginPath();c.moveTo(g.x,gy+g.e.maxY+3);c.lineTo(g.x,ground);c.stroke();
   c.strokeStyle='#ad78a68c';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(g.x+g.e.minX,ground);c.lineTo(g.x+g.e.maxX,ground);c.stroke();c.restore()
  }
- for(const b of blocks.slice().sort((a,b)=>Number(!!bodyDrag?.saved?.some(p=>p.b===a))-Number(!!bodyDrag?.saved?.some(p=>p.b===b))||b.position.y-a.position.y||a.id-b.id)){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let u=(clock-j.impactAt)/185,compress=u>=0&&u<1?j.impactPower*Math.sin(u*Math.PI*2)*Math.pow(1-u,.65):0;drawJelly(j.t,b.position.x,y,b.angle,compress+(bodyDrag?.saved?.some(p=>p.b===b)?Math.sin(clock/65)*.018:0))}
+ for(const b of blocks.slice().sort((a,b)=>Number(!!bodyDrag?.saved?.some(p=>p.b===a))-Number(!!bodyDrag?.saved?.some(p=>p.b===b))||b.position.y-a.position.y||a.id-b.id)){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let compress=jellyBounce(j,clock);drawJelly(j.t,b.position.x,y,b.angle,compress+(bodyDrag?.saved?.some(p=>p.b===b)?Math.sin(clock/65)*.018:0),1,j.impactAxis)}
  if(pending&&phase==='ready'){let g=ghostPosition();drawJelly(pending.t,g.x,g.y+camera,pending.a,0,.96)}
  if(decorating())drawDecorations();
  if(phase==='paused'&&!modal){c.fillStyle='#f7edf4ba';c.fillRect(0,0,W,H);c.fillStyle='#694866';c.textAlign='center';c.font='bold 25px system-ui';c.fillText(tr('已暂停'),W/2,H/2);c.font='14px system-ui';c.fillText(tr('点下方「继续」恢复游戏'),W/2,H/2+27)}
