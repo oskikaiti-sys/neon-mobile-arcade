@@ -3,7 +3,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
 </style></head>
-<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.2</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
+<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.3</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
 <div class="stats"><div class="stat">高度 / 分数<b id="score">0</b></div><div class="stat">最高分<b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
 <div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel">取消</button></div></div></div>
 <div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="pause">暂停</button><button id="restart">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip">拖动调整位置，松手落下。</span></div></main>
@@ -20,9 +20,8 @@ function ell(x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2)}
 function proj(x,z,h=0){const u=x*Math.cos(angle)-z*Math.sin(angle),v=x*Math.sin(angle)+z*Math.cos(angle);return{x:210+u,y:277+v*.49-h,v}}
 function inv(x,y){const u=x-210,v=(y-277)/.49;return{x:u*Math.cos(angle)+v*Math.sin(angle),z:-u*Math.sin(angle)+v*Math.cos(angle)}}
 function scallop(r,cy,lobes=6){c.beginPath();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2,rr=r*(.94+.06*Math.cos(lobes*(a-angle)));const x=rr*Math.cos(a),y=cy+rr*Math.sin(a)*.42;i?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}
-// A shallow side-on projection makes the visible contact surfaces match
-// the 2D rigid body. Both paths and collision vertices use this profile.
-const DISK_DEPTH=.18;
+// Oval depth is visual only; physical faces are at local y=-h and y=0.
+const DISK_DEPTH=.27;
 function diskPoint(r,cy,t,ratio=DISK_DEPTH){
  const rr=r*(.955+.045*Math.cos(6*t));
  const x=rr*Math.cos(t),raw=rr*Math.sin(t)*ratio,cap=r*ratio*.82;
@@ -152,10 +151,9 @@ document.addEventListener('keydown',unlock);
 function polygon(t){
  const [name,k,r,h]=D[t],v=[];
  if(k==='disk'){
-  // The exact same shallow gel silhouette, including flat central support
-  // bands. Hull bridges only the shallow scallops, not empty projected depth.
-  for(let i=0;i<72;i++){let t=i/72*Math.PI*2;for(let cy of [-h,0]){let q=diskPoint(r,cy,t);v.push([q.x,q.y])}}
-  return v;
+  // Flat axial cross-section; projected oval rims are not physical height.
+  const w=r*.96,bevel=Math.min(2.2,h*.10,r*.05);
+  return [[-w+bevel,-h],[w-bevel,-h],[w,-h+bevel],[w,-bevel],[w-bevel,0],[-w+bevel,0],[-w,-bevel],[-w,-h+bevel]];
  }
  if(k==='star'){for(let i=0;i<5;i++){let a=-Math.PI/2+i*Math.PI*2/5;v.push([Math.cos(a)*r*.96,-h*.5+Math.sin(a)*r*.96])}return v}
  if(k==='ball'||k==='head'){for(let i=0;i<12;i++){let a=i*Math.PI/6;v.push([r*.96*Math.cos(a),-h*.5+h*.48*Math.sin(a)])}return v}
@@ -186,7 +184,7 @@ function reset(newMode=mode){
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function ghostPosition(){
- let e=extents(pending.t,pending.a),top=highest(),maxY=top-e.maxY-24,desired=pending.fingerY===undefined?Math.min(top-e.maxY-74,112-camera):pending.fingerY-60/cssScale-camera;
+ let e=extents(pending.t,pending.a),top=highest(),maxY=top-e.maxY-24,desired=pending.fingerY===undefined?Math.min(top-e.maxY-48,Math.max(112-camera,top-e.maxY-48)):pending.fingerY-60/cssScale-camera;
  let minY=16-camera-e.minY,y=Math.min(maxY,Math.max(minY,desired));
  return{x:clamp(pending.x,8-e.minX,W-8-e.maxX),y,e}
 }
@@ -222,7 +220,7 @@ function supportedBy(upper,lower){
  if(Math.abs(upper.position.x-lower.position.x)>(lower.bounds.max.x-lower.bounds.min.x)*.58)return false;
  const pairs=engine.pairs.list||[];
  const touching=pairs.some(p=>p.isActive&&((p.bodyA.parent===upper&&p.bodyB.parent===lower)||(p.bodyA.parent===lower&&p.bodyB.parent===upper)));
- return touching||Math.abs(upper.bounds.max.y-lower.bounds.min.y)<=12;
+ return touching||Math.abs(upper.bounds.max.y-lower.bounds.min.y)<=1.5;
 }
 function treeCorrect(){
  const base=blocks[0];if(!base||Math.abs(base.bounds.max.y)>12||base.position.x<LEFT||base.position.x>RIGHT)return false;
@@ -287,7 +285,7 @@ function draw(){
   c.save();c.strokeStyle='#ad78a66b';c.lineWidth=1.6;c.beginPath();c.moveTo(g.x,gy+g.e.maxY+3);c.lineTo(g.x,ground);c.stroke();
   c.strokeStyle='#ad78a68c';c.lineWidth=4;c.lineCap='round';c.beginPath();c.moveTo(g.x+g.e.minX,ground);c.lineTo(g.x+g.e.maxX,ground);c.stroke();c.restore()
  }
- for(const b of blocks){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let u=(clock-j.impactAt)/150,compress=u>=0&&u<1?j.impactPower*Math.sin(u*Math.PI*2)*Math.pow(1-u,.8):0;drawJelly(j.t,b.position.x,y,b.angle,compress)}
+ for(const b of blocks.slice().sort((a,b)=>b.position.y-a.position.y||a.id-b.id)){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let u=(clock-j.impactAt)/150,compress=u>=0&&u<1?j.impactPower*Math.sin(u*Math.PI*2)*Math.pow(1-u,.8):0;drawJelly(j.t,b.position.x,y,b.angle,compress)}
  if(pending&&phase==='ready'){let g=ghostPosition();drawJelly(pending.t,g.x,g.y+camera,pending.a,0,.96)}
  if(phase==='paused'&&!modal){c.fillStyle='#f7edf4ba';c.fillRect(0,0,W,H);c.fillStyle='#694866';c.textAlign='center';c.font='bold 25px system-ui';c.fillText('已暂停',W/2,H/2);c.font='14px system-ui';c.fillText('点下方「继续」恢复游戏',W/2,H/2+27)}
 }
