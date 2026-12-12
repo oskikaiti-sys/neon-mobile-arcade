@@ -3,7 +3,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
 </style></head>
-<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.3</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
+<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.4</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
 <div class="stats"><div class="stat">高度 / 分数<b id="score">0</b></div><div class="stat">最高分<b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
 <div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel">取消</button></div></div></div>
 <div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="pause">暂停</button><button id="restart">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip">拖动调整位置，松手落下。</span></div></main>
@@ -167,7 +167,15 @@ const SHAPES=M?D.map((d,t)=>{let verts=M.Vertices.hull(polygon(t).map(([x,y])=>(
 function extents(t,a){let s=SHAPES[t].local,co=Math.cos(a),si=Math.sin(a),xs=s.map(p=>p.x*co-p.y*si),ys=s.map(p=>p.x*si+p.y*co);return{minX:Math.min(...xs),maxX:Math.max(...xs),minY:Math.min(...ys),maxY:Math.max(...ys)}}
 function highest(){return blocks.length?Math.min(0,...blocks.map(b=>b.bounds.min.y)):0}
 function heightScore(){return Math.max(0,Math.round(-highest()))}
-function pick(){if(mode==='tree')return TREE[placed];let t=Math.floor(Math.random()*D.length);if(t===lastType)t=(t+1+Math.floor(Math.random()*(D.length-1)))%D.length;lastType=t;return t}
+// Snowman body (6) and head (7) are unique within each run.
+const snowmanIssued=new Set();
+function pick(){
+ if(mode==='tree')return TREE[placed];
+ const pool=D.map((_,i)=>i).filter(i=>i!==lastType&&(!(i===6||i===7)||!snowmanIssued.has(i)));
+ const t=pool[Math.floor(Math.random()*pool.length)];
+ if(t===6||t===7)snowmanIssued.add(t);
+ lastType=t;return t;
+}
 function resize(){const r=C.getBoundingClientRect();if(r.width<=0||r.height<=0)return;cssScale=r.width/W;H=r.height/cssScale;pixelRatio=Math.min(window.devicePixelRatio||1,2.5);C.width=Math.max(1,Math.round(r.width*pixelRatio));C.height=Math.max(1,Math.round(r.height*pixelRatio));if(!blocks.length)camera=H-31;draw()}
 function targetCamera(){return Math.max(H-31,-highest()+Math.min(205,H*.51))}
 function spawn(){pending={t:pick(),x:W/2,a:0};if(pending.t===undefined){finish(true);return}phase='ready';stable=elapsed=0;pointer=null;status('拖动调整位置，松手落下。');controls()}
@@ -180,7 +188,7 @@ function reset(newMode=mode){
  platform=M.Bodies.rectangle(W/2,8,BASE_W,16,{isStatic:true,friction:.8,frictionStatic:1.2,restitution:.05,label:'tray'});
  M.Composite.add(engine.world,platform);
  M.Events.on(engine,'collisionStart',onImpact);
- blocks=[];pending=null;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;camera=H-31;updateHUD();spawn();draw()
+ blocks=[];pending=null;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;snowmanIssued.clear();camera=H-31;updateHUD();spawn();draw()
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function ghostPosition(){
