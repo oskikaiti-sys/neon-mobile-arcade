@@ -62,7 +62,7 @@ function drawTray(){ell(210,301,164,61);let sh=c.createRadialGradient(210,301,10
 
 /* The original translucent gel artwork above is kept separate from physics. */
 const TREE=[0,1,2,3,4,5],BASE_W=314,LEFT=(W-BASE_W)/2,RIGHT=(W+BASE_W)/2,STEP=1000/60;
-let H=540,cssScale=1,pixelRatio=1,camera=495,engine=null,platform=null,blocks=[],pending=null,phase='ready',mode='endless',score=0,placed=0,bonus=0,stable=0,elapsed=0,clock=0,acc=0,lastFrame=0,shakeStart=-1000,shakePower=0,pointer=null,modal=null,modalBefore=null,sound=true,audio=null,raf=0,lastType=-1;
+let H=540,cssScale=1,pixelRatio=1,camera=495,engine=null,platform=null,blocks=[],pending=null,phase='ready',mode='endless',score=0,placed=0,bonus=0,stable=0,elapsed=0,clock=0,acc=0,lastFrame=0,shakeStart=-1000,shakePower=0,pointer=null,modal=null,modalBefore=null,resumePhase=null,sound=true,audio=null,raf=0,lastType=-1;
 const M=window.Matter;
 function storageGet(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
 function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
@@ -91,13 +91,13 @@ function extents(t,a){let s=SHAPES[t].local,co=Math.cos(a),si=Math.sin(a),xs=s.m
 function highest(){return blocks.length?Math.min(0,...blocks.map(b=>b.bounds.min.y)):0}
 function heightScore(){return Math.max(0,Math.round(-highest()))}
 function pick(){if(mode==='tree')return TREE[placed];let t=Math.floor(Math.random()*D.length);if(t===lastType)t=(t+1+Math.floor(Math.random()*(D.length-1)))%D.length;lastType=t;return t}
-function resize(){const r=$('stage').getBoundingClientRect();if(r.width<=0||r.height<=0)return;cssScale=r.width/W;H=r.height/cssScale;pixelRatio=Math.min(window.devicePixelRatio||1,2.5);C.width=Math.max(1,Math.round(r.width*pixelRatio));C.height=Math.max(1,Math.round(r.height*pixelRatio));if(!blocks.length)camera=H-31;draw()}
+function resize(){const r=C.getBoundingClientRect();if(r.width<=0||r.height<=0)return;cssScale=r.width/W;H=r.height/cssScale;pixelRatio=Math.min(window.devicePixelRatio||1,2.5);C.width=Math.max(1,Math.round(r.width*pixelRatio));C.height=Math.max(1,Math.round(r.height*pixelRatio));if(!blocks.length)camera=H-31;draw()}
 function targetCamera(){return Math.max(H-31,-highest()+Math.min(205,H*.51))}
 function spawn(){pending={t:pick(),x:W/2,a:0};if(pending.t===undefined){finish(true);return}phase='ready';stable=elapsed=0;pointer=null;status('拖动调整位置，松手落下。');controls()}
 function reset(newMode=mode){
  if(!M)return;
  if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}}
- pointer=null;modal=null;modalBefore=null;$('shade').hidden=true;
+ pointer=null;modal=null;modalBefore=null;resumePhase=null;$('shade').hidden=true;
  if(engine){M.Events.off(engine);M.Composite.clear(engine.world,false,true);M.Engine.clear(engine)}
  engine=M.Engine.create({enableSleeping:true,positionIterations:12,velocityIterations:10,constraintIterations:3,gravity:{x:0,y:1,scale:.001}});
  platform=M.Bodies.rectangle(W/2,8,BASE_W,16,{isStatic:true,friction:.8,frictionStatic:1.2,restitution:.05,label:'tray'});
@@ -176,7 +176,7 @@ function modalShow(title,text,ok,handler,cancelHandler){
 }
 function modalClose(){modal=null;$('shade').hidden=true;controls()}
 function finish(win,reason=''){
- phase=win?'won':'over';pending=null;pointer=null;controls();updateHUD();
+ phase=win?'won':'over';pending=null;if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}}pointer=null;controls();updateHUD();
  status(win?'圣诞树搭建完成！':'本局结束。');
  modalShow(win?'圣诞树完成！':'果冻塔倒塌了', (win?'六层全部放稳，星星也戴好啦！':reason||'重心失去平衡。')+'\n本局得分：'+score+'\n最高分：'+storageGet(bestKey())+(mode==='tree'?'\n挑战加分：'+bonus+' / 60':''),'再来一局',()=>reset(mode),null)
 }
@@ -235,7 +235,7 @@ C.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 function rotate(dir){if(phase==='ready'&&pending&&!modal){pending.a+=dir*Math.PI/12;beep(530,.018)}}
 $('left').onclick=()=>rotate(-1);$('right').onclick=()=>rotate(1);
-$('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=modalBefore;modalBefore=null;status(phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{modalBefore=phase;phase='paused';if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
+$('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=resumePhase||'ready';resumePhase=null;status(phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{resumePhase=phase;phase='paused';if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
 $('restart').onclick=()=>askRestart();
 $('mode').onchange=e=>{let next=e.target.value;if(next!==mode){if(phase==='won'||phase==='over')reset(next);else askRestart(next)}};
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');$('sound').setAttribute('aria-pressed',String(sound));if(sound){unlock();beep()}};
