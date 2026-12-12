@@ -3,7 +3,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
 </style></head>
-<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.5</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
+<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.6</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
 <div class="stats"><div class="stat">高度 / 分数<b id="score">0</b></div><div class="stat">最高分<b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
 <div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel">取消</button></div></div></div>
 <div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="pause">暂停</button><button id="restart">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip">拖动调整位置，松手落下。</span></div></main>
@@ -80,12 +80,15 @@ function drawTray(){ell(210,301,164,61);let sh=c.createRadialGradient(210,301,10
 const TREE=[0,1,2,3,4,5,15,6,7,8],TREE_X=132,SNOW_X=292,BASE_W=314,LEFT=(W-BASE_W)/2,RIGHT=(W+BASE_W)/2,STEP=1000/60;
 let H=540,cssScale=1,pixelRatio=1,camera=495,engine=null,platform=null,blocks=[],pending=null,phase='ready',mode='endless',score=0,placed=0,bonus=0,stable=0,elapsed=0,clock=0,acc=0,lastFrame=0,shakeStart=-1000,shakePower=0,pointer=null,modal=null,modalBefore=null,resumePhase=null,sound=true,audio=null,raf=0,lastType=-1;
 const M=window.Matter;
+const DECOR_TYPES=[5,9,10,11,12,13,14];
+let ornaments=[],decorDrag=null,decorSelected=null,decorSerial=0;
+const DECOR_SCALE=.63,DECOR_BAR=88;
 function storageGet(k){try{return Number(localStorage.getItem(k))||0}catch(e){return 0}}
 function storageSet(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
 function bestKey(){return 'jellyStack.v2.best.'+mode}
 function updateHUD(){ $('score').textContent=score;$('best').textContent=storageGet(bestKey());$('progressLabel').firstChild.nodeValue=mode==='tree'?'挑战加分':'放稳块数';$('progress').textContent=mode==='tree'?bonus:placed; }
 function status(t){$('tip').textContent=t}
-function controls(){const allow=phase==='ready'&&!modal;$('left').disabled=$('right').disabled=!allow;$('pause').disabled=phase==='over'||phase==='won'||!!modal;$('pause').textContent=phase==='paused'?'继续':'暂停';$('restart').disabled=!!modal;$('mode').disabled=!!modal;$('next').textContent=phase==='ready'&&pending?'本回合：'+D[pending.t][0]+(mode==='tree'?' · '+(placed+1)+'/'+TREE.length:''):''}
+function controls(){const allow=(phase==='ready'||phase==='decorate'&&(decorDrag||decorSelected!==null))&&!modal;$('left').disabled=$('right').disabled=!allow;$('pause').disabled=phase==='over'||phase==='won'||!!modal;$('pause').textContent=phase==='paused'?'继续':'暂停';$('restart').disabled=!!modal;$('mode').disabled=!!modal;$('next').textContent=phase==='ready'&&pending?'本回合：'+D[pending.t][0]+(mode==='tree'?' · '+(placed+1)+'/'+TREE.length:''):phase==='decorate'?'挑战完成 · 自由装饰':''}
 function beep(f=680,volume=.045){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.66,t+.11);g.gain.setValueAtTime(Math.max(.001,volume),t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 // Traditional public-domain carol: We Wish You a Merry Christmas.
 // Original music-box arrangement synthesized locally; no external audio files.
@@ -201,7 +204,7 @@ function pick(){
  lastType=t;return t;
 }
 function resize(){const r=C.getBoundingClientRect();if(r.width<=0||r.height<=0)return;cssScale=r.width/W;H=r.height/cssScale;pixelRatio=Math.min(window.devicePixelRatio||1,2.5);C.width=Math.max(1,Math.round(r.width*pixelRatio));C.height=Math.max(1,Math.round(r.height*pixelRatio));if(!blocks.length)camera=H-31;draw()}
-function targetCamera(){return Math.max(H-31,-highest()+Math.min(205,H*.51))}
+function targetCamera(){return Math.max(H-31,-highest()+Math.min(205,H*.51),decorating()?-highest()+DECOR_BAR+24:0)}
 function spawn(){pending={t:pick(),x:mode==='tree'?(placed<6?TREE_X:SNOW_X):W/2,a:0};if(pending.t===undefined){finish(true);return}phase='ready';stable=elapsed=0;pointer=null;status(mode==='tree'?(placed<6?'在左侧搭建圣诞树。':placed===6?'在树旁放置雪人底座。':'在雪人底座上逐层叠放。'):'拖动调整位置，松手落下。');controls()}
 function reset(newMode=mode){
  if(!M)return;
@@ -212,7 +215,7 @@ function reset(newMode=mode){
  platform=M.Bodies.rectangle(W/2,8,BASE_W,16,{isStatic:true,friction:.8,frictionStatic:1.2,restitution:.05,label:'tray'});
  M.Composite.add(engine.world,platform);
  M.Events.on(engine,'collisionStart',onImpact);
- blocks=[];pending=null;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;snowmanIssued.clear();camera=H-31;updateHUD();spawn();draw()
+ blocks=[];pending=null;ornaments=[];decorDrag=null;decorSelected=null;decorSerial=0;mode=newMode;$('mode').value=mode;score=placed=bonus=stable=elapsed=clock=acc=0;lastFrame=0;shakeStart=-1000;shakePower=0;lastType=-1;snowmanIssued.clear();camera=H-31;updateHUD();spawn();draw()
 }
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function ghostPosition(){
@@ -271,11 +274,11 @@ function accept(){
  score=heightScore();placed++;if(mode==='tree')bonus+=10;
  if(score>storageGet(bestKey()))storageSet(bestKey(),score);
  updateHUD();beep(870,.035);
- if(mode==='tree'&&placed===TREE.length){finish(true);return}
+ if(mode==='tree'&&placed===TREE.length){enterDecoration();return}
  spawn()
 }
 function step(){
- if(!engine||modal||phase==='paused'||phase==='over'||phase==='won')return;
+ if(!engine||modal||phase==='paused'||phase==='over'||phase==='won'||phase==='decorate')return;
  clock+=STEP;
  M.Engine.update(engine,STEP);
  if(blocks.some(isLost)){finish(false,'有果冻掉出了底座！');return}
@@ -286,6 +289,90 @@ function step(){
   if(stable>=1500){accept();return}
   if(stable>0)status('保持平衡… '+Math.min(100,Math.floor(stable/15))+'%');
   else status('等待果冻放稳…');
+ }
+}
+function enterDecoration(){
+ pending=null;pointer=null;stable=0;phase='decorate';decorDrag=null;decorSelected=null;
+ // The completed sculpture stays in place. Decorations are adhesive
+ // visual layers rather than extra falling rigid bodies.
+ for(const b of blocks)M.Body.setStatic(b,true);
+ status('拖上方贴纸到树上；已贴的也能移动。');controls();draw()
+}
+function cancelDecorDrag(){decorDrag=null;controls()}
+function decorating(){return phase==='decorate'||phase==='paused'&&resumePhase==='decorate'}
+function shelfSlot(i){return {x:(i+.5)*W/DECOR_TYPES.length,y:52}}
+function shelfHit(q){if(q.y<14||q.y>DECOR_BAR)return -1;return Math.max(0,Math.min(DECOR_TYPES.length-1,Math.floor(q.x/W*DECOR_TYPES.length)))}
+function toLocal(b,x,y){const dx=x-b.position.x,dy=y-b.position.y,co=Math.cos(b.angle),si=Math.sin(b.angle);return{x:dx*co+dy*si,y:-dx*si+dy*co}}
+function toWorld(b,x,y){const co=Math.cos(b.angle),si=Math.sin(b.angle);return{x:b.position.x+x*co-y*si,y:b.position.y+x*si+y*co}}
+function ornamentPosition(o){const b=blocks.find(b=>b.id===o.bodyId);return b?{...toWorld(b,o.x,o.y),a:o.a+b.angle}:{x:o.x,y:o.y,a:o.a}}
+function decorTarget(t,x,y){
+ let best=null;
+ // Find a visible front face, never the entire convex hull of the tree.
+ for(const b of blocks.slice(0,5)){
+  const [name,k,r,h]=D[b.plugin.jelly.t],q=toLocal(b,x,y),center=SHAPES[b.plugin.jelly.t].center;
+  const xx=q.x+center.x,yy=q.y+center.y;
+  const ax=clamp(xx,-r*.83,r*.83),ay=clamp(yy,-h-2,1);
+  const distance=Math.hypot(xx-ax,yy-ay);
+  if(distance>22)continue;
+  if(!best||distance<best.distance)best={bodyId:b.id,x:ax-center.x,y:ay-center.y,a:b.angle,distance};
+ }
+ // Presents and bells may also sit on the open tray.
+ if(!best&&(t===13||t===14)&&x>=LEFT+12&&x<=RIGHT-12&&Math.abs(y)<37){
+  const e=extents(t,0);
+  best={bodyId:null,x:clamp(x,LEFT+16,RIGHT-16),y:-e.maxY*DECOR_SCALE,a:0,distance:0}
+ }
+ return best;
+}
+function decorHit(q){return ornaments.slice().reverse().find(o=>{
+ const p=ornamentPosition(o),e=extents(o.t,p.a),x=q.x-p.x,y=q.y-camera-p.y;
+ return x>=e.minX*DECOR_SCALE-7&&x<=e.maxX*DECOR_SCALE+7&&y>=e.minY*DECOR_SCALE-7&&y<=e.maxY*DECOR_SCALE+7
+ })}
+function decorStart(q){
+ const i=shelfHit(q);
+ if(i>=0){decorSelected=null;decorDrag={t:DECOR_TYPES[i],a:0,x:q.x,y:q.y,sx:q.x,sy:q.y,old:null,moved:false};return true}
+ const o=decorHit(q);if(!o){decorSelected=null;controls();return false}
+ const p=ornamentPosition(o);decorSelected=o.id;
+ decorDrag={t:o.t,a:p.a,x:p.x,y:p.y+camera,sx:q.x,sy:q.y,old:o.id,moved:false,dx:p.x-q.x,dy:p.y+camera-q.y};
+ return true
+}
+function decorMove(q){
+ if(!decorDrag)return;
+ const d=decorDrag;if(Math.hypot(q.x-d.sx,q.y-d.sy)>4)d.moved=true;
+ d.x=clamp(q.x+(d.old===null?0:d.dx),8,W-8);
+ d.y=q.y+(d.old===null?-Math.min(38,30/cssScale):d.dy);
+}
+function decorEnd(q){
+ const d=decorDrag;if(!d)return;
+ if(!d.moved){decorDrag=null;controls();return}
+ if(q.y<=DECOR_BAR){
+  if(d.old!==null){ornaments=ornaments.filter(o=>o.id!==d.old);decorSelected=null;status('贴纸已取下，可以重新取用。');beep(440,.022)}
+ }else{
+  const target=decorTarget(d.t,d.x,d.y-camera);
+  if(target){
+   let o={id:d.old===null?++decorSerial:d.old,t:d.t,bodyId:target.bodyId,x:target.x,y:target.y,a:d.a-target.a};
+   ornaments=ornaments.filter(a=>a.id!==o.id);ornaments.push(o);decorSelected=o.id;
+   status('贴好啦！还能继续装饰。');beep(760,.027)
+  }else status('把贴纸拖近树叶，或拖回上方取下。');
+ }
+ decorDrag=null;controls()
+}
+function drawOrnament(t,x,y,a,alpha=1){const q=SHAPES[t].center;c.save();c.translate(x,y);c.rotate(a);c.scale(DECOR_SCALE,DECOR_SCALE);piece(t,-q.x,-q.y,1,alpha);c.restore()}
+function drawDecorations(){
+ for(const o of ornaments){
+  if(decorDrag&&decorDrag.old===o.id&&decorDrag.moved)continue;
+  const p=ornamentPosition(o);drawOrnament(o.t,p.x,p.y+camera,p.a)
+ }
+ // Clear release liner across the top, no per-item boxes.
+ c.save();c.beginPath();c.roundRect?c.roundRect(7,6,W-14,DECOR_BAR-6,13):c.rect(7,6,W-14,DECOR_BAR-6);
+ const film=c.createLinearGradient(0,6,W,DECOR_BAR);film.addColorStop(0,'#ffffffdf');film.addColorStop(.5,'#f0dfe9c9');film.addColorStop(1,'#ffffffd6');
+ c.fillStyle=film;c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.strokeStyle='#cdb6c99b';c.lineWidth=.8;c.stroke();
+ c.font='600 14px system-ui';c.textAlign='center';c.fillStyle='#77536f';c.fillText('装饰贴纸 · 无限取用',W/2,25);
+ DECOR_TYPES.forEach((t,i)=>{const p=shelfSlot(i);drawOrnament(t,p.x,p.y+6,0)});
+ c.restore();
+ if(decorDrag&&decorDrag.moved){
+  const d=decorDrag,target=decorTarget(d.t,d.x,d.y-camera);
+  if(target&&d.y>DECOR_BAR){const p=ornamentPosition({bodyId:target.bodyId,x:target.x,y:target.y,a:0});c.save();c.globalAlpha=.32;drawOrnament(d.t,p.x,p.y+camera,d.a,.45);c.restore()}
+  drawOrnament(d.t,d.x,d.y,d.a,.95)
  }
 }
 function modalShow(title,text,ok,handler,cancelHandler){
@@ -300,7 +387,7 @@ function finish(win,reason=''){
 function askRestart(nextMode=mode){
  if(modal)return;
  if(!blocks.length&&phase==='ready'&&nextMode!==mode){reset(nextMode);return}
- modalBefore=phase;
+ modalBefore=phase;cancelDecorDrag();
  if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}
  modalShow('重新开始？','当前这一局的堆叠进度将清空，最高分会保留。','确认重来',()=>reset(nextMode),()=>{$('mode').value=mode;phase=modalBefore;modalBefore=null;modalClose()})
 }
@@ -327,6 +414,7 @@ function draw(){
  }
  for(const b of blocks.slice().sort((a,b)=>b.position.y-a.position.y||a.id-b.id)){const j=b.plugin.jelly,y=b.position.y+camera;if(y<-160||y>H+160)continue;let u=(clock-j.impactAt)/150,compress=u>=0&&u<1?j.impactPower*Math.sin(u*Math.PI*2)*Math.pow(1-u,.8):0;drawJelly(j.t,b.position.x,y,b.angle,compress)}
  if(pending&&phase==='ready'){let g=ghostPosition();drawJelly(pending.t,g.x,g.y+camera,pending.a,0,.96)}
+ if(decorating())drawDecorations();
  if(phase==='paused'&&!modal){c.fillStyle='#f7edf4ba';c.fillRect(0,0,W,H);c.fillStyle='#694866';c.textAlign='center';c.font='bold 25px system-ui';c.fillText('已暂停',W/2,H/2);c.font='14px system-ui';c.fillText('点下方「继续」恢复游戏',W/2,H/2+27)}
 }
 function loop(now){
@@ -341,24 +429,26 @@ function loop(now){
 function point(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)/cssScale,y:(e.clientY-r.top)/cssScale}}
 function move(e){if(!pending)return;const q=point(e);pending.x=q.x;pending.fingerY=q.y}
 C.addEventListener('pointerdown',e=>{
- if(phase!=='ready'||modal||pointer!==null||!pending||e.button>0)return;
+ if(modal||pointer!==null||e.button>0)return;
+ if(phase==='decorate'){e.preventDefault();unlock();if(!decorStart(point(e)))return;pointer=e.pointerId;C.setPointerCapture(pointer);controls();return}
+ if(phase!=='ready'||!pending)return;
  e.preventDefault();unlock();pointer=e.pointerId;C.setPointerCapture(pointer);move(e)
 },{passive:false});
-C.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;e.preventDefault();move(e)},{passive:false});
-C.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;e.preventDefault();move(e);pointer=null;release()},{passive:false});
-function cancelPointer(e){if(e.pointerId!==pointer)return;pointer=null;if(pending)delete pending.fingerY}
+C.addEventListener('pointermove',e=>{if(e.pointerId!==pointer)return;e.preventDefault();if(phase==='decorate')decorMove(point(e));else move(e)},{passive:false});
+C.addEventListener('pointerup',e=>{if(e.pointerId!==pointer)return;e.preventDefault();if(phase==='decorate'){if(decorDrag&&decorDrag.moved)decorMove(point(e));pointer=null;decorEnd(point(e));return}move(e);pointer=null;release()},{passive:false});
+function cancelPointer(e){if(e.pointerId!==pointer)return;pointer=null;if(pending)delete pending.fingerY;cancelDecorDrag()}
 C.addEventListener('pointercancel',cancelPointer);C.addEventListener('lostpointercapture',cancelPointer);
 C.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
-function rotate(dir){if(phase==='ready'&&pending&&!modal){pending.a+=dir*Math.PI/12;beep(530,.018)}}
+function rotate(dir){if(modal)return;const da=dir*Math.PI/12;if(phase==='ready'&&pending){pending.a+=da;beep(530,.018)}else if(phase==='decorate'){if(decorDrag)decorDrag.a+=da;else{const o=ornaments.find(o=>o.id===decorSelected);if(o)o.a+=da}beep(530,.018)}}
 $('left').onclick=()=>rotate(-1);$('right').onclick=()=>rotate(1);
-$('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=resumePhase||'ready';resumePhase=null;status(phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{resumePhase=phase;phase='paused';if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
+$('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=resumePhase||'ready';resumePhase=null;status(phase==='decorate'?'拖上方贴纸到树上；已贴的也能移动。':phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{resumePhase=phase;phase='paused';cancelDecorDrag();if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
 $('restart').onclick=()=>askRestart();
 $('mode').onchange=e=>{let next=e.target.value;if(next!==mode){if(phase==='won'||phase==='over')reset(next);else askRestart(next)}};
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-label',sound?'关闭音乐和音效':'开启音乐和音效');$('sound').setAttribute('aria-pressed',String(sound));if(sound){unlock();beep()}else stopMusic()};
 $('ok').onclick=()=>{if(modal)modal.handler()};
 $('cancel').onclick=()=>{if(modal&&modal.cancelHandler)modal.cancelHandler()};
-document.addEventListener('visibilitychange',()=>{lastFrame=0;acc=0;if(document.hidden){stopMusic();if((phase==='ready'||phase==='falling')&&!modal)$('pause').click()}else if(sound&&audio&&audio.state==='running'){startMusic()}});
+document.addEventListener('visibilitychange',()=>{lastFrame=0;acc=0;if(document.hidden){stopMusic();if((phase==='ready'||phase==='falling'||phase==='decorate')&&!modal)$('pause').click()}else if(sound&&audio&&audio.state==='running'){startMusic()}});
 if(!M){
  status('物理引擎加载失败，请检查网络并刷新页面。');
  $('left').disabled=$('right').disabled=$('pause').disabled=$('restart').disabled=$('mode').disabled=true;
