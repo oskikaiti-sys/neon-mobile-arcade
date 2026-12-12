@@ -3,7 +3,7 @@
 <style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#62465f;background:#f4e9f4;font-size:14px;touch-action:none}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}body{background:radial-gradient(ellipse at top,#fff9f4,#f0e4f5)}main{height:100%;height:100dvh;max-width:540px;margin:auto;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-shrink:0;padding:0 3px}h1{font-size:22px;line-height:1.15;margin:0;color:#654560;letter-spacing:1px}header small{font-size:14px;color:#765970}button,select{font:600 14px system-ui,-apple-system,sans-serif;color:#654560;border:1px solid #dac3da;border-radius:11px;background:#fffafd;min-height:42px;touch-action:manipulation}button{cursor:pointer;padding:8px 10px}button:active{background:#ebd7ea}button:disabled{opacity:.45;cursor:default}#sound{font-size:20px;padding:5px 9px;min-width:44px}#mode{max-width:48%;padding:5px 9px;min-height:40px}.stats{display:flex;align-items:center;gap:7px;justify-content:space-between;flex-shrink:0}.stat{flex:1;min-width:0;background:#fffafdba;border:1px solid #e8d7e6;border-radius:12px;padding:5px 8px;font-size:14px;white-space:nowrap}.stat b{display:block;font-size:21px;line-height:1.1;color:#684663;font-variant-numeric:tabular-nums}.stage{flex:1;min-height:0;position:relative;overflow:hidden;border:1px solid #e6d4e5;border-radius:19px;background:#fff4f6;box-shadow:inset 0 0 0 2px #ffffffb0;touch-action:none}canvas{width:100%;height:100%;display:block;touch-action:none}.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}.tools button{padding:7px 4px;white-space:nowrap;min-height:44px}#status{min-height:38px;line-height:19px;text-align:center;color:#70516c;font-size:14px;flex-shrink:0;padding:0 3px}#next{font-size:14px;font-weight:700;color:#654560}#shade{position:absolute;inset:0;background:#f7edf3b8;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:2;padding:16px}#shade[hidden]{display:none}.panel{max-width:320px;width:100%;background:#fffafd;border:1px solid #d7bcd5;border-radius:20px;box-shadow:0 8px 30px #98739833;text-align:center;padding:22px 16px}.panel h2{font-size:25px;margin:0 0 10px;color:#664664}.panel p{font-size:15px;line-height:1.7;margin:7px 0 15px;white-space:pre-line}.panel button{min-width:100px}.panel .primary{background:#e8d4e8;border-color:#c9a5c7}#cancel{margin-left:8px}#cancel[hidden]{display:none}@media(max-height:490px){main{gap:4px}h1{font-size:18px}header small{display:none}.stat{padding:3px 6px}.stat b{display:inline;font-size:18px;margin-left:5px}#status{min-height:22px;line-height:17px}}
 </style></head>
-<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.0</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音效" aria-pressed="true">🔊</button></header>
+<body><main><header><div><h1>果冻叠叠乐</h1><small>JELLY ATELIER · 2.1</small></div><select id="mode" aria-label="游戏模式"><option value="endless">无尽模式</option><option value="tree">圣诞树挑战</option></select><button id="sound" aria-label="关闭音乐和音效" aria-pressed="true">🔊</button></header>
 <div class="stats"><div class="stat">高度 / 分数<b id="score">0</b></div><div class="stat">最高分<b id="best">0</b></div><div class="stat" id="progressLabel">放稳块数<b id="progress">0</b></div></div>
 <div class="stage" id="stage"><canvas id="c" aria-label="果冻物理叠叠乐，拖动并松手放下"></canvas><div id="shade" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="panel"><h2 id="modalTitle"></h2><p id="modalText"></p><button class="primary" id="ok"></button><button id="cancel">取消</button></div></div></div>
 <div class="tools"><button id="left">↶ 左转</button><button id="right">右转 ↷</button><button id="pause">暂停</button><button id="restart">重来</button></div><div id="status" aria-live="polite"><span id="next"></span> <span id="tip">拖动调整位置，松手落下。</span></div></main>
@@ -71,7 +71,76 @@ function updateHUD(){ $('score').textContent=score;$('best').textContent=storage
 function status(t){$('tip').textContent=t}
 function controls(){const allow=phase==='ready'&&!modal;$('left').disabled=$('right').disabled=!allow;$('pause').disabled=phase==='over'||phase==='won'||!!modal;$('pause').textContent=phase==='paused'?'继续':'暂停';$('restart').disabled=!!modal;$('mode').disabled=!!modal;$('next').textContent=phase==='ready'&&pending?'本回合：'+D[pending.t][0]+(mode==='tree'?' · '+(placed+1)+'/6':''):''}
 function beep(f=680,volume=.045){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.66,t+.11);g.gain.setValueAtTime(Math.max(.001,volume),t);g.gain.exponentialRampToValueAtTime(.001,t+.17);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.18)}catch(e){}}
-function unlock(){if(!sound)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch(e){}}
+// Traditional public-domain carol: We Wish You a Merry Christmas.
+// Original music-box arrangement synthesized locally; no external audio files.
+const CAROL=[
+ [67,1],[72,1],[72,.5],[74,.5],[72,.5],[71,.5],[69,2],[69,1],
+ [74,1],[74,.5],[76,.5],[74,.5],[72,.5],[71,2],[67,1],
+ [76,1],[76,.5],[77,.5],[76,.5],[74,.5],[72,2],[69,1],
+ [67,.5],[67,.5],[69,1],[74,1],[71,1],[72,2],
+ [67,1],[72,1],[72,1],[72,1],[71,2],[71,1],
+ [72,1],[71,1],[69,1],[67,2],[74,1],
+ [76,1],[74,1],[72,1],[67,1],[67,.5],[67,.5],[69,1],[74,1],[71,1],[72,3],[null,1]
+];
+const BEAT=60/106;
+let musicBus=null,musicTimer=null,musicIndex=0,musicBeat=0,musicAt=0,musicGeneration=0;
+function musicNote(midi,at,dur,volume,bass=false){
+ const f=440*Math.pow(2,(midi-69)/12);
+ const harmonics=bass?[[1,1],[2,.10]]:[[1,1],[2,.22],[3,.085],[4,.035]];
+ for(const [multiple,amp] of harmonics){
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type='sine';o.frequency.value=f*multiple;
+  const length=Math.max(.12,Math.min(bass?.84:.95,dur+.25));
+  g.gain.setValueAtTime(.0001,at);
+  g.gain.exponentialRampToValueAtTime(volume*amp,at+.013);
+  g.gain.exponentialRampToValueAtTime(Math.max(.0001,volume*amp*.12),at+Math.min(length*.57,.28));
+  g.gain.exponentialRampToValueAtTime(.0001,at+length);
+  o.connect(g);g.connect(musicBus);o.start(at);o.stop(at+length+.02);
+  o.onended=()=>{o.disconnect();g.disconnect()};
+ }
+}
+function scheduleMusic(){
+ if(!sound||document.hidden||!audio||audio.state!=='running'||!musicBus)return;
+ if(musicAt<audio.currentTime-.2)musicAt=audio.currentTime+.045;
+ while(musicAt<audio.currentTime+.22){
+  const [note,len]=CAROL[musicIndex],duration=len*BEAT;
+  if(note!==null){
+   musicNote(note,musicAt,duration,.045);
+   // Sparse tonic/dominant bass and gentle arpeggiated accompaniment.
+   if(Math.floor(musicBeat)%3===1&&musicBeat%1===0){
+    const root=[71,74].includes(note)?55:[69,77].includes(note)?53:48;
+    musicNote(root,musicAt,duration,.018,true);
+    musicNote(root+7,musicAt+.12,duration,.009,true);
+   }
+  }
+  musicAt+=duration;musicBeat+=len;musicIndex=(musicIndex+1)%CAROL.length;
+  if(musicIndex===0)musicBeat=0;
+ }
+}
+function stopMusic(){
+ musicGeneration++;
+ if(musicTimer!==null){clearInterval(musicTimer);musicTimer=null}
+ if(musicBus&&audio){const old=musicBus;try{const t=audio.currentTime;old.gain.cancelScheduledValues(t);old.gain.setValueAtTime(old.gain.value,t);old.gain.linearRampToValueAtTime(0,t+.06);setTimeout(()=>{try{old.disconnect()}catch(e){}},100)}catch(e){try{old.disconnect()}catch(e2){}}}
+ musicBus=null;
+}
+function startMusic(){
+ if(!sound||document.hidden||!audio||audio.state!=='running'||musicTimer!==null)return;
+ musicBus=audio.createGain();musicBus.gain.value=.63;musicBus.connect(audio.destination);
+ musicAt=audio.currentTime+.04;scheduleMusic();musicTimer=setInterval(scheduleMusic,70);
+}
+function unlock(){
+ if(!sound)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  if(audio.state==='running'){startMusic();return}
+  const generation=musicGeneration;
+  audio.resume().then(()=>{if(generation===musicGeneration)startMusic()}).catch(()=>{});
+ }catch(e){}
+}
+// iOS Safari requires a user gesture to unlock audio.
+document.addEventListener('pointerup',unlock,{passive:true});
+document.addEventListener('keydown',unlock);
+
 function polygon(t){
  const [name,k,r,h]=D[t],v=[];
  if(k==='disk'){
@@ -238,10 +307,10 @@ $('left').onclick=()=>rotate(-1);$('right').onclick=()=>rotate(1);
 $('pause').onclick=()=>{if(modal||phase==='won'||phase==='over')return;if(phase==='paused'){phase=resumePhase||'ready';resumePhase=null;status(phase==='ready'?'拖动调整位置，松手落下。':'等待果冻放稳…')}else{resumePhase=phase;phase='paused';if(pointer!==null){try{C.releasePointerCapture(pointer)}catch(e){}pointer=null;if(pending)delete pending.fingerY}status('已暂停。')}controls()};
 $('restart').onclick=()=>askRestart();
 $('mode').onchange=e=>{let next=e.target.value;if(next!==mode){if(phase==='won'||phase==='over')reset(next);else askRestart(next)}};
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-label',sound?'关闭音效':'开启音效');$('sound').setAttribute('aria-pressed',String(sound));if(sound){unlock();beep()}};
+$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-label',sound?'关闭音乐和音效':'开启音乐和音效');$('sound').setAttribute('aria-pressed',String(sound));if(sound){unlock();beep()}else stopMusic()};
 $('ok').onclick=()=>{if(modal)modal.handler()};
 $('cancel').onclick=()=>{if(modal&&modal.cancelHandler)modal.cancelHandler()};
-document.addEventListener('visibilitychange',()=>{lastFrame=0;acc=0;if(document.hidden&&(phase==='ready'||phase==='falling')&&!modal){$('pause').click()}});
+document.addEventListener('visibilitychange',()=>{lastFrame=0;acc=0;if(document.hidden){stopMusic();if((phase==='ready'||phase==='falling')&&!modal)$('pause').click()}else if(sound&&audio&&audio.state==='running'){startMusic()}});
 if(!M){
  status('物理引擎加载失败，请检查网络并刷新页面。');
  $('left').disabled=$('right').disabled=$('pause').disabled=$('restart').disabled=$('mode').disabled=true;
